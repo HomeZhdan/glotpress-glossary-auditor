@@ -4,10 +4,10 @@ A standalone, 100% offline HTML tool for WordPress Polyglots teams (GTEs and Loc
 
 ## How to Use
 
-1. Download `glotpress-glossary-editor.html` from this repository.
-2. Open the file in any modern web browser.
-3. Drag & drop your GlotPress glossary CSV file onto the page (or click **Import CSV**).
-4. Review detected issues, apply bulk or inline fixes, and export the cleaned CSV.
+* **Online (no download required):** [Open GlotPress Glossary Auditor](https://homezhdan.github.io/glotpress-glossary-auditor/glotpress-glossary-editor.html) directly in your browser. All processing happens locally — your CSV files are never uploaded to any server.
+* **Offline:** Download `glotpress-glossary-editor.html` from this repository and open it in any modern web browser.
+
+Then drag & drop your GlotPress glossary CSV file onto the page (or click **Import CSV**), review detected issues, apply bulk or inline fixes, and export the cleaned CSV.
 
 All changes are automatically backed up in your browser's `localStorage` until you clear the session.
 
