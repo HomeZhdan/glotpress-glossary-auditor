@@ -1,0 +1,1 @@
+# glotpress-glossary-auditor
