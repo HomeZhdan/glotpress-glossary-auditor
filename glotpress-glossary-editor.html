@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlotPress Glossary Auditor & Editor</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-alt: #f0f2f5;
+    --border: #d8dee6;
+    --border-strong: #b8c2cf;
+    --text: #1a202c;
+    --text-muted: #5a6577;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --err: #dc2626;
+    --err-bg: #fef2f2;
+    --err-border: #fca5a5;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --info: #0369a1;
+    --info-bg: #f0f9ff;
+    --info-border: #7dd3fc;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --mod-bg: #eef2ff;
+    --mod-border: #818cf8;
+    --mark-bg: #fde047;
+    --mark-text: #1a202c;
+    --radius: 6px;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f141b;
+    --surface: #18202c;
+    --surface-alt: #1f2937;
+    --border: #2e3b4e;
+    --border-strong: #475569;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: #1e3a5f;
+    --err: #f87171;
+    --err-bg: #3b171b;
+    --err-border: #7f1d1d;
+    --warn: #fbbf24;
+    --warn-bg: #3a2a0d;
+    --warn-border: #78350f;
+    --info: #38bdf8;
+    --info-bg: #0f2c40;
+    --info-border: #0c4a6e;
+    --ok: #4ade80;
+    --ok-bg: #11301e;
+    --mod-bg: #1e2547;
+    --mod-border: #6366f1;
+    --mark-bg: #ca8a04;
+    --mark-text: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--text);
+    height: 100%;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .locale-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    cursor: pointer;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .save-status {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  /* Buttons & Inputs */
+  button, select, input[type="text"], input[type="search"] {
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px 9px;
+    outline: none;
+    transition: border-color .12s, background .12s;
+  }
+  button {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  button:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--border-strong); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+  button.danger { color: var(--err); border-color: var(--err-border); }
+  button.danger:hover:not(:disabled) { background: var(--err-bg); }
+  button.active-toggle { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+  input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    cursor: pointer;
+    user-select: none;
+  }
+  .stat-pill:hover { filter: brightness(0.96); }
+  .stat-pill.active { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .stat-pill.err { color: var(--err); background: var(--err-bg); border-color: var(--err-border); }
+  .stat-pill.warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-border); }
+  .stat-pill.info { color: var(--info); background: var(--info-bg); border-color: var(--info-border); }
+  .stat-pill.ok { color: var(--ok); background: var(--ok-bg); border-color: #86efac; }
+  .stat-pill.mod { color: var(--primary); background: var(--mod-bg); border-color: var(--mod-border); }
+
+  /* Filter & Tools Toolbar */
+  .toolbar {
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .search-group {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 460px;
+  }
+  .search-group input { flex: 1; min-width: 140px; }
+  .flag-btn {
+    padding: 4px 6px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    min-width: 26px;
+    justify-content: center;
+  }
+  .divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+    margin: 0 2px;
+  }
+
+  /* Bulk selection bar */
+  .bulk-bar {
+    background: var(--primary-soft);
+    border-bottom: 1px solid var(--primary);
+    padding: 6px 14px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bulk-bar.visible { display: flex; }
+
+  /* Table area */
+  .table-wrap {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    background: var(--surface);
+  }
+  .drop-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(37, 99, 235, 0.14);
+    border: 3px dashed var(--primary);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    backdrop-filter: blur(2px);
+    pointer-events: none;
+  }
+  .drop-overlay.active { display: flex; }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    gap: 12px;
+  }
+  .empty-box {
+    border: 2px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 36px 48px;
+    max-width: 520px;
+    background: var(--surface-alt);
+  }
+  .empty-box h2 { margin: 0 0 8px; color: var(--text); font-size: 18px; }
+  .empty-box p { margin: 0 0 16px; line-height: 1.5; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-alt);
+    border-bottom: 2px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 7px 8px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-muted);
+    z-index: 10;
+    user-select: none;
+  }
+  thead th.sortable { cursor: pointer; }
+  thead th.sortable:hover { color: var(--text); background: var(--border); }
+  thead th .sort-arrow { margin-left: 4px; opacity: 0.7; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .08s;
+  }
+  tbody tr:hover { background: var(--surface-alt); }
+  tbody tr.row-modified { background: var(--mod-bg); }
+  tbody tr.row-has-err td:first-child { box-shadow: inset 3px 0 0 var(--err); }
+  tbody tr.row-has-warn:not(.row-has-err) td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+  tbody tr.row-has-info:not(.row-has-err):not(.row-has-warn) td:first-child { box-shadow: inset 3px 0 0 var(--info); }
+
+  tbody td {
+    border-right: 1px solid var(--border);
+    padding: 4px 6px;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  .col-chk { width: 32px; text-align: center; }
+  .col-num { width: 46px; text-align: right; color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+  .col-en { width: 20%; }
+  .col-tr { width: 24%; }
+  .col-pos { width: 120px; }
+  .col-desc { width: 24%; }
+  .col-issues { width: 210px; }
+  .col-act { width: 88px; text-align: center; }
+
+  /* Editable cell */
+  .cell-view {
+    min-height: 22px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    cursor: text;
+    line-height: 1.4;
+    white-space: pre-wrap;
+  }
+  .cell-view:hover { background: rgba(128,128,128,0.1); }
+  .cell-view.cell-empty { color: var(--text-muted); font-style: italic; opacity: 0.6; }
+  .cell-view.cell-err { background: var(--err-bg); outline: 1px solid var(--err-border); }
+  .cell-view.cell-warn { background: var(--warn-bg); outline: 1px solid var(--warn-border); }
+
+  .cell-input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 2px 4px;
+    border: 1.5px solid var(--primary);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    resize: vertical;
+    min-height: 26px;
+  }
+  .pos-select {
+    width: 100%;
+    padding: 3px 4px;
+    font-size: 12px;
+  }
+  .pos-select.invalid {
+    border-color: var(--err);
+    background: var(--err-bg);
+    color: var(--err);
+  }
+
+  /* Visual anomaly tokens */
+  .vis-space {
+    background: var(--err-bg);
+    color: var(--err);
+    border: 1px solid var(--err-border);
+    border-radius: 2px;
+    padding: 0 2px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .vis-inv {
+    background: var(--err);
+    color: #fff;
+    border-radius: 2px;
+    padding: 0 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .vis-sep {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-bottom: 2px solid var(--warn);
+    font-weight: 700;
+    padding: 0 1px;
+  }
+  mark.search-hit {
+    background: var(--mark-bg);
+    color: var(--mark-text);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* Issue badges */
+  .issues-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: help;
+    border: 1px solid transparent;
+  }
+  .badge.err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .badge.info { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+  .badge.clickable { cursor: pointer; }
+  .badge.clickable:hover { filter: brightness(0.92); text-decoration: underline; }
+  .cell-changed { border-bottom: 1.5px dashed var(--mod-border); }
+
+  /* Row action buttons */
+  .row-btns {
+    display: inline-flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .icon-btn {
+    padding: 2px 5px;
+    font-size: 11px;
+    border-radius: 4px;
+  }
+
+  /* Footer / Pagination */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .modal-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .modal-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--surface-alt);
+  }
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .form-row label { font-weight: 600; font-size: 12px; color: var(--text-muted); }
+  .form-inline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .form-inline label { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; color: var(--text); cursor: pointer; }
+
+  .toast {
+    position: fixed;
+    bottom: 44px;
+    right: 18px;
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    z-index: 90;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .2s, transform .2s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .dropdown-wrap { position: relative; display: inline-block; }
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    min-width: 260px;
+    z-index: 40;
+    display: none;
+    flex-direction: column;
+    padding: 4px;
+  }
+  .dropdown-menu.open { display: flex; }
+  .dropdown-menu button {
+    border: none;
+    border-radius: 4px;
+    justify-content: space-between;
+    padding: 7px 10px;
+    text-align: left;
+    width: 100%;
+  }
+  .dropdown-menu hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 4px 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="drop-overlay" id="dropOverlay">Drop GlotPress CSV file to import</div>
+
+  <header>
+    <div class="brand">
+      <span>GlotPress Glossary Auditor</span>
+      <span class="locale-badge" id="localeBadge" title="Click to change locale code">—</span>
+    </div>
+    <span class="save-status" id="saveStatus"></span>
+    <div class="header-actions">
+      <input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+      <button id="btnImport" class="primary" title="Import GlotPress CSV">Import CSV</button>
+      <button id="btnNewRow" title="Add new glossary entry" disabled>+ Add Row</button>
+      <button id="btnUndo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+      <button id="btnRedo" title="Redo (Ctrl+Y)" disabled>Redo</button>
+      <button id="btnFindReplace" title="Find & Replace (Ctrl+H)" disabled>Find &amp; Replace</button>
+      <div class="dropdown-wrap">
+        <button id="btnBulkFix" disabled>Auto-Fix ▾</button>
+        <div class="dropdown-menu" id="bulkFixMenu">
+          <button data-fix="trim">Trim leading/trailing spaces</button>
+          <button data-fix="spaces">Collapse multiple spaces &amp; tabs</button>
+          <button data-fix="invisible">Strip invisible/control chars</button>
+          <button data-fix="nbsp">Replace NBSP with normal space</button>
+          <button data-fix="newlines">Replace line breaks with space</button>
+          <button data-fix="pos">Normalize POS to lowercase</button>
+          <hr>
+          <button data-fix="all_safe"><strong>Run all safe cleanups</strong></button>
+          <button data-fix="dedupe">Remove exact duplicates (en + pos + trans)</button>
+        </div>
+      </div>
+      <div class="dropdown-wrap">
+        <button id="btnExport" disabled>Export CSV ▾</button>
+        <div class="dropdown-menu" id="exportMenu">
+          <button data-export="all">Download All Rows (UTF-8)</button>
+          <button data-export="filtered">Download Filtered Rows Only</button>
+          <button data-export="all_bom">Download All Rows (UTF-8 BOM / Excel)</button>
+          <hr>
+          <button data-export="copy">Copy CSV to Clipboard</button>
+          <button data-export="report">Download Audit Report (.txt)</button>
+        </div>
+      </div>
+      <button id="btnSettings" title="Validation rule settings">Rules</button>
+      <button id="btnTheme" title="Toggle Dark/Light theme">Theme</button>
+      <button id="btnClear" class="danger" title="Clear current session" disabled>Clear</button>
+    </div>
+  </header>
+
+  <div class="stats-bar" id="statsBar">
+    <span class="stat-pill active" data-status="all">Total: <span id="stTotal">0</span></span>
+    <span class="stat-pill err" data-status="err">Errors: <span id="stErr">0</span></span>
+    <span class="stat-pill warn" data-status="warn">Warnings: <span id="stWarn">0</span></span>
+    <span class="stat-pill info" data-status="info">Info: <span id="stInfo">0</span></span>
+    <span class="stat-pill" data-status="any_issue">Any Issue: <span id="stAny">0</span></span>
+    <span class="stat-pill ok" data-status="clean">Clean: <span id="stClean">0</span></span>
+    <span class="stat-pill mod" data-status="modified">Modified: <span id="stMod">0</span></span>
+    <span style="margin-left:auto; font-size:12px; color:var(--text-muted);" id="showingCount">Showing 0 rows</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search-group">
+        <input type="search" id="searchInput" dir="auto" placeholder="Search terms, translations, descriptions... (Ctrl+F)">
+        <button class="flag-btn" id="flagCase" title="Case-sensitive">Aa</button>
+        <button class="flag-btn" id="flagRegex" title="Regular expression">.*</button>
+        <button class="flag-btn" id="flagExact" title="Exact match">""</button>
+        <button class="flag-btn" id="flagInvert" title="Invert match (exclude)">!</button>
+      </div>
+      <select id="searchCol" title="Search column">
+        <option value="all">All columns</option>
+        <option value="en">Original (en)</option>
+        <option value="tr">Translation</option>
+        <option value="pos">POS</option>
+        <option value="desc">Description</option>
+      </select>
+      <div class="divider"></div>
+      <select id="filterIssue" title="Filter by specific issue">
+        <option value="all">All issue types</option>
+      </select>
+      <select id="filterPos" title="Filter by Part of Speech">
+        <option value="all">All POS</option>
+      </select>
+      <select id="filterDesc" title="Filter by Description">
+        <option value="all">Description: Any</option>
+        <option value="has">Has description</option>
+        <option value="empty">Empty description</option>
+      </select>
+      <button id="btnResetFilters" title="Reset all filters">Reset</button>
+    </div>
+  </div>
+
+  <div class="bulk-bar" id="bulkBar">
+    <strong><span id="selectedCount">0</span> selected</strong>
+    <button id="btnBulkFixSelected">Clean whitespace/invisible</button>
+    <select id="bulkPosSelect">
+      <option value="">Set POS to...</option>
+    </select>
+    <button id="btnBulkRevert">Revert to original</button>
+    <button id="btnBulkDelete" class="danger">Delete selected</button>
+    <button id="btnClearSel" style="margin-left:auto;">Deselect all</button>
+  </div>
+
+  <div class="table-wrap" id="tableWrap">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-box">
+        <h2>Import a GlotPress Glossary CSV</h2>
+        <p>Drag &amp; drop any locale glossary file (<code>en,&lt;locale&gt;,pos,description</code>) here, or click below to browse. Works 100% offline in your browser with automatic local backup.</p>
+        <button class="primary" id="btnImportEmpty" style="padding:8px 18px; font-size:13.5px;">Choose CSV File</button>
+      </div>
+    </div>
+    <table id="glossaryTable" style="display:none;">
+      <thead>
+        <tr>
+          <th class="col-chk"><input type="checkbox" id="chkAll" title="Select all visible rows"></th>
+          <th class="col-num sortable" data-sort="idx">#<span class="sort-arrow"></span></th>
+          <th class="col-en sortable" data-sort="en">Original (en)<span class="sort-arrow"></span></th>
+          <th class="col-tr sortable" data-sort="tr" id="thTr">Translation<span class="sort-arrow"></span></th>
+          <th class="col-pos sortable" data-sort="pos">POS<span class="sort-arrow"></span></th>
+          <th class="col-desc sortable" data-sort="desc">Description<span class="sort-arrow"></span></th>
+          <th class="col-issues sortable" data-sort="issues">Detected Issues<span class="sort-arrow"></span></th>
+          <th class="col-act">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div id="footerInfo">Ready. Supports GlotPress CSV format (RFC 4180).</div>
+    <div class="pager" id="pager" style="display:none;">
+      <label>Rows/page:
+        <select id="pageSize">
+          <option value="100" selected>100</option>
+          <option value="250">250</option>
+          <option value="500">500</option>
+          <option value="999999">All</option>
+        </select>
+      </label>
+      <button id="btnPrevPage">&lt; Prev</button>
+      <span id="pageInfo">Page 1 / 1</span>
+      <button id="btnNextPage">Next &gt;</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Find & Replace Modal -->
+<div class="modal-backdrop" id="frModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span>Find &amp; Replace</span>
+      <button class="icon-btn" data-close="frModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>Find</label>
+        <input type="text" id="frFind" dir="auto" placeholder="Text or RegEx pattern">
+      </div>
+      <div class="form-row">
+        <label>Replace with</label>
+        <input type="text" id="frReplace" dir="auto" placeholder="Replacement text (supports $1, $2 in RegEx)">
+      </div>
+      <div class="form-row">
+        <label>Target Column</label>
+        <select id="frCol">
+          <option value="tr">Translation</option>
+          <option value="en">Original (en)</option>
+          <option value="desc">Description</option>
+          <option value="pos">POS</option>
+          <option value="all">All columns</option>
+        </select>
+      </div>
+      <div class="form-inline">
+        <label><input type="checkbox" id="frCase"> Case-sensitive</label>
+        <label><input type="checkbox" id="frRegex"> Regular Expression</label>
+        <label><input type="checkbox" id="frFiltered" checked> Filtered rows only</label>
+      </div>
+      <div id="frPreview" style="font-size:12px; color:var(--text-muted);">Enter a search pattern to preview matches.</div>
+    </div>
+    <div class="modal-footer">
+      <button data-close="frModal">Cancel</button>
+      <button class="primary" id="btnApplyFR">Replace All</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rules Settings Modal -->
+<div class="modal-backdrop" id="rulesModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span>Validation Rules</span>
+      <button class="icon-btn" data-close="rulesModal">✕</button>
+    </div>
+    <div class="modal-body" id="rulesList"></div>
+    <div class="modal-footer">
+      <button id="btnRulesAll">Enable All</button>
+      <button class="primary" data-close="rulesModal">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const VALID_POS = [
+    'noun', 'verb', 'adjective', 'adverb',
+    'interjection', 'conjunction', 'preposition',
+    'pronoun', 'expression', 'abbreviation'
+  ];
+
+  const RULES = [
+    { id: 'empty_en', sev: 'err', label: 'Empty original', desc: 'Original (en) term is empty.' },
+    { id: 'empty_tr', sev: 'err', label: 'Empty translation', desc: 'Translation field is empty.' },
+    { id: 'exact_dupe', sev: 'err', label: 'Exact duplicate', desc: 'Duplicate (en + POS + translation) combination exists.' },
+    { id: 'invalid_pos', sev: 'err', label: 'Invalid POS', desc: 'POS is empty or not a standard GlotPress part of speech.' },
+    { id: 'invisible', sev: 'err', label: 'Invisible chars', desc: 'Contains zero-width spaces, BOM, soft hyphens, or control chars (preserves ZWNJ/ZWJ/LRM/RLM).' },
+    { id: 'newlines', sev: 'err', label: 'Line break', desc: 'Contains embedded newline (\\n or \\r) inside a field.' },
+    { id: 'col_mismatch', sev: 'err', label: 'CSV columns', desc: 'Imported CSV row did not have exactly 4 columns.' },
+    { id: 'nbsp', sev: 'warn', label: 'NBSP char', desc: 'Contains non-breaking space (U+00A0). Allowed in French translations/descriptions.' },
+    { id: 'multi_en', sev: 'warn', label: 'Multi-term en', desc: 'Original term contains separator (, ; / |) — breaks GlotPress matching.' },
+    { id: 'multi_tr', sev: 'warn', label: 'Multi-term trans', desc: 'Translation contains multiple variants (, ; / |). Consider splitting.' },
+    { id: 'edge_space', sev: 'warn', label: 'Edge spaces', desc: 'Leading or trailing whitespace in a field.' },
+    { id: 'multi_space', sev: 'warn', label: 'Double spaces', desc: 'Consecutive spaces or tab characters inside a field.' },
+    { id: 'punct_mismatch', sev: 'warn', label: 'Punctuation', desc: 'Trailing punctuation mismatch between en and translation.' },
+    { id: 'brackets', sev: 'warn', label: 'Unmatched brackets', desc: 'Unbalanced (), [], or "" in a field.' },
+    { id: 'mixed_script', sev: 'warn', label: 'Mixed scripts', desc: 'Single word mixes Latin and Cyrillic characters (possible homoglyph typo).' },
+    { id: 'html_md', sev: 'warn', label: 'HTML/Markdown', desc: 'Term or translation contains HTML tags or Markdown formatting.' },
+    { id: 'untranslated', sev: 'info', label: 'Untranslated', desc: 'Translation is identical to original (en). Ignores all-caps acronyms and abbreviations.' },
+    { id: 'paren_note', sev: 'info', label: 'Note in trans', desc: 'Translation contains parenthetical text (...) that may belong in Description.' },
+    { id: 'long_term', sev: 'info', label: 'Long entry', desc: 'Term or translation exceeds 60 characters.' },
+    { id: 'missing_desc', sev: 'info', label: 'Needs description', desc: 'Duplicate en or multi-term translation has no description to disambiguate.' },
+    { id: 'dupe_en', sev: 'info', label: 'Duplicate en', desc: 'Same original term appears multiple times (different POS).', defaultOff: true },
+    { id: 'dupe_tr', sev: 'info', label: 'Duplicate translation', desc: 'Identical translation is assigned to different original terms.', defaultOff: true },
+    { id: 'case_mismatch', sev: 'info', label: 'Case mismatch', desc: 'Capitalization differs unexpectedly between en and translation (skips German noun capitalization).', defaultOff: true }
+  ];
+
+  const STORAGE_KEY = 'gp_glossary_auditor_v1';
+  const THEME_KEY = 'gp_glossary_theme';
+  const RULES_KEY = 'gp_glossary_rules_v3';
+
+  // State
+  let state = {
+    filename: '',
+    locale: 'locale',
+    rows: [], // { id, en, tr, pos, desc, orig: {en,tr,pos,desc}, colMismatch, isNew }
+    nextId: 1
+  };
+  let undoStack = [];
+  let redoStack = [];
+  let enabledRules = {};
+  RULES.forEach(r => enabledRules[r.id] = !r.defaultOff);
+
+  let filters = {
+    search: '',
+    searchCol: 'all',
+    caseSens: false,
+    regex: false,
+    exact: false,
+    invert: false,
+    status: 'all',
+    issue: 'all',
+    pos: 'all',
+    desc: 'all'
+  };
+  let sort = { col: 'idx', dir: 1 };
+  let page = 1;
+  let pageSize = 100;
+  let selectedIds = new Set();
+  let validationMap = new Map(); // row.id -> [{ id, sev, label, msg, field }]
+  let filteredRows = [];
+  let saveTimer = null;
+
+  // DOM refs
+  const $ = id => document.getElementById(id);
+  const elTable = $('glossaryTable');
+  const elTbody = $('tableBody');
+  const elEmpty = $('emptyState');
+
+  // --- CSV Parser (RFC 4180) ---
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += c;
+        }
+      } else {
+        if (c === '"') {
+          inQuotes = true;
+        } else if (c === ',') {
+          row.push(field);
+          field = '';
+        } else if (c === '\r') {
+          if (text[i + 1] === '\n') i++;
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+        } else if (c === '\n') {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += c;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+    // Strip trailing empty line
+    while (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') {
+      rows.pop();
+    }
+    return rows;
+  }
+
+  function csvEscape(val) {
+    const s = String(val ?? '');
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function buildCSV(rows, includeBom = false) {
+    const header = ['en', state.locale || 'locale', 'pos', 'description'].map(csvEscape).join(',');
+    const lines = [header];
+    for (const r of rows) {
+      lines.push([r.en, r.tr, r.pos, r.desc].map(csvEscape).join(','));
+    }
+    return (includeBom ? '\uFEFF' : '') + lines.join('\n') + '\n';
+  }
+
+  // --- Validation Engine ---
+  const RE_INVISIBLE = /[\u200B\u202A-\u202E\u2060\uFEFF\u00AD\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+  const RE_NBSP = /\u00A0/;
+  const RE_NEWLINE = /[\r\n]/;
+  const RE_MULTI_SEP = /[,;/|]/;
+  const RE_MULTI_SEP_EXPR = /[;/|]/;
+  const RE_HTML_MD = /<\/?[a-z][^>]*>|\*\*[^*]+\*\*|`[^`]+`/i;
+
+  function hasUnmatchedBrackets(s) {
+    const pairs = [['(', ')'], ['[', ']']];
+    for (const [o, c] of pairs) {
+      let depth = 0;
+      for (const ch of s) {
+        if (ch === o) depth++;
+        else if (ch === c) { depth--; if (depth < 0) return true; }
+      }
+      if (depth !== 0) return true;
+    }
+    const quotes = (s.match(/"/g) || []).length;
+    if (quotes % 2 !== 0) return true;
+    return false;
+  }
+
+  function hasMixedScriptWord(s) {
+    const words = s.split(/[\s\-–—.,;:!?()[\]"'’‘ʼ«»„“”/\\]+/);
+    for (const w of words) {
+      if (/[A-Za-z]/.test(w) && /[\u0400-\u04FF]/.test(w)) return true;
+    }
+    return false;
+  }
+
+  function isRowModified(r) {
+    if (r.isNew) return true;
+    if (!r.orig) return false;
+    return r.en !== r.orig.en || r.tr !== r.orig.tr || r.pos !== r.orig.pos || r.desc !== r.orig.desc;
+  }
+
+  function isFrenchLocale() {
+    return /^fr(?:[_-]|$)/i.test(state.locale || '');
+  }
+
+  function isGreekLocale() {
+    return /^el(?:[_-]|$)/i.test(state.locale || '');
+  }
+
+  function getSortLocale() {
+    const raw = (state.locale || '').trim().replace(/_/g, '-');
+    if (!raw || raw.toLowerCase() === 'locale') return undefined;
+    try {
+      Intl.Collator.supportedLocalesOf([raw]);
+      return raw;
+    } catch {
+      return undefined;
+    }
+  }
+
+  function normalizeTrailingPunct(s, isGreek = false) {
+    const m = /[.:;!?。！？：；؟؛։՞;]$/.exec(s);
+    if (!m) return '';
+    const ch = m[0];
+    if (ch === '.' || ch === '。' || ch === '։') return '.';
+    if (ch === '?' || ch === '？' || ch === '؟' || ch === '՞' || ch === ';' || (isGreek && ch === ';')) return '?';
+    if (ch === '!' || ch === '！') return '!';
+    if (ch === ':' || ch === '：') return ':';
+    if (ch === ';' || ch === '；' || ch === '؛') return ';';
+    return ch;
+  }
+
+  function validateAll() {
+    validationMap.clear();
+    const enPosTrCounts = new Map();
+    const enCounts = new Map();
+    const trToEn = new Map();
+
+    for (const r of state.rows) {
+      const enKey = r.en.trim().toLowerCase();
+      const posKey = r.pos.trim().toLowerCase();
+      const trKey = r.tr.trim().toLowerCase();
+      if (enKey) {
+        enCounts.set(enKey, (enCounts.get(enKey) || 0) + 1);
+        const ept = enKey + '\0' + posKey + '\0' + trKey;
+        enPosTrCounts.set(ept, (enPosTrCounts.get(ept) || 0) + 1);
+      }
+      if (trKey && enKey) {
+        if (!trToEn.has(trKey)) trToEn.set(trKey, new Set());
+        trToEn.get(trKey).add(enKey);
+      }
+    }
+
+    const ruleById = Object.fromEntries(RULES.map(r => [r.id, r]));
+    const pushIssue = (arr, id, field, customMsg) => {
+      if (!enabledRules[id]) return;
+      const meta = ruleById[id];
+      arr.push({ id, sev: meta.sev, label: meta.label, msg: customMsg || meta.desc, field });
+    };
+
+    for (const r of state.rows) {
+      const issues = [];
+      const enT = r.en.trim();
+      const trT = r.tr.trim();
+      const posT = r.pos.trim();
+      const enKey = enT.toLowerCase();
+      const posKey = posT.toLowerCase();
+      const trKey = trT.toLowerCase();
+
+      if (r.colMismatch) pushIssue(issues, 'col_mismatch', 'row');
+      if (!enT) pushIssue(issues, 'empty_en', 'en');
+      if (!trT) pushIssue(issues, 'empty_tr', 'tr');
+      if (!VALID_POS.includes(posT)) {
+        pushIssue(issues, 'invalid_pos', 'pos', posT ? `Invalid POS: "${posT}"` : 'POS is empty.');
+      }
+
+      if (enKey && (enPosTrCounts.get(enKey + '\0' + posKey + '\0' + trKey) || 0) > 1) {
+        pushIssue(issues, 'exact_dupe', 'en', `Duplicate entry "${enT}" → "${trT}" with same POS "${posT}".`);
+      } else if (enKey && (enCounts.get(enKey) || 0) > 1) {
+        pushIssue(issues, 'dupe_en', 'en', `Original "${enT}" appears ${enCounts.get(enKey)} times.`);
+      }
+
+      if (trKey && trToEn.has(trKey) && trToEn.get(trKey).size > 1) {
+        const others = [...trToEn.get(trKey)].filter(x => x !== enKey).slice(0, 3).join(', ');
+        pushIssue(issues, 'dupe_tr', 'tr', `Same translation also used for: ${others}`);
+      }
+
+      const fields = [['en', r.en], ['tr', r.tr], ['pos', r.pos], ['desc', r.desc]];
+      let fInv = [], fNbsp = [], fNl = [], fEdge = [], fMulti = [], fBrk = [], fMix = [];
+      for (const [fn, val] of fields) {
+        if (!val) continue;
+        if (RE_INVISIBLE.test(val)) fInv.push(fn);
+        if (RE_NBSP.test(val) && !(isFrenchLocale() && (fn === 'tr' || fn === 'desc'))) fNbsp.push(fn);
+        if (RE_NEWLINE.test(val)) fNl.push(fn);
+        if (val !== val.trim()) fEdge.push(fn);
+        if (/[ ]{2,}|\t/.test(val)) fMulti.push(fn);
+        if (hasUnmatchedBrackets(val)) fBrk.push(fn);
+        if ((fn === 'en' || fn === 'tr') && hasMixedScriptWord(val)) fMix.push(fn);
+      }
+      if (fInv.length) pushIssue(issues, 'invisible', fInv[0], `Invisible/control chars in: ${fInv.join(', ')}`);
+      if (fNbsp.length) pushIssue(issues, 'nbsp', fNbsp[0], `Non-breaking space in: ${fNbsp.join(', ')}`);
+      if (fNl.length) pushIssue(issues, 'newlines', fNl[0], `Line break inside: ${fNl.join(', ')}`);
+      if (fEdge.length) pushIssue(issues, 'edge_space', fEdge[0], `Leading/trailing space in: ${fEdge.join(', ')}`);
+      if (fMulti.length) pushIssue(issues, 'multi_space', fMulti[0], `Multiple spaces/tabs in: ${fMulti.join(', ')}`);
+      if (fBrk.length) pushIssue(issues, 'brackets', fBrk[0], `Unmatched brackets/quotes in: ${fBrk.join(', ')}`);
+      if (fMix.length) pushIssue(issues, 'mixed_script', fMix[0], `Mixed Latin+Cyrillic in one word (${fMix.join(', ')})`);
+
+      const sepRe = posKey === 'expression' ? RE_MULTI_SEP_EXPR : RE_MULTI_SEP;
+      if (enT && sepRe.test(enT)) {
+        pushIssue(issues, 'multi_en', 'en');
+      }
+      if (trT && sepRe.test(trT)) {
+        pushIssue(issues, 'multi_tr', 'tr');
+      }
+      if (enT && trT && enKey === trKey && posKey !== 'abbreviation' && !/^[A-Z0-9._-]+$/.test(enT)) {
+        pushIssue(issues, 'untranslated', 'tr');
+      }
+
+      // Case mismatch: check lowercase en vs capitalized tr, or ALL CAPS en vs lowercase tr
+      if (enT && trT && enKey !== trKey) {
+        const isGerman = /^de(?:[_-]|$)/i.test(state.locale || '');
+        const enIsLower = /^[a-z]/.test(enT) && enT === enT.toLowerCase();
+        const trStartsUpper = /^\p{Lu}/u.test(trT) && !/^\p{Lu}{2,}/u.test(trT);
+        const enIsUpperAcronym = /^[A-Z0-9]{2,}$/.test(enT);
+        const trIsLower = trT === trT.toLowerCase() && /\p{Ll}/u.test(trT);
+        if ((!isGerman && enIsLower && trStartsUpper) || (enIsUpperAcronym && trIsLower)) {
+          pushIssue(issues, 'case_mismatch', 'tr', `Case mismatch: "${enT}" → "${trT}"`);
+        }
+      }
+
+      // Trailing punctuation mismatch (script-aware)
+      if (enT && trT) {
+        const enP = normalizeTrailingPunct(enT, false);
+        const trP = normalizeTrailingPunct(trT, isGreekLocale());
+        if (enP !== trP) {
+          pushIssue(issues, 'punct_mismatch', 'tr', `Trailing punctuation: en="${enP || 'none'}", trans="${trP || 'none'}"`);
+        }
+      }
+
+      if (RE_HTML_MD.test(enT) || RE_HTML_MD.test(trT)) {
+        pushIssue(issues, 'html_md', RE_HTML_MD.test(enT) ? 'en' : 'tr');
+      }
+      if (/\([^)]+\)/.test(trT)) {
+        pushIssue(issues, 'paren_note', 'tr');
+      }
+      if (enT.length > 60 || trT.length > 60) {
+        pushIssue(issues, 'long_term', enT.length > 60 ? 'en' : 'tr');
+      }
+      if (!r.desc.trim() && ((enKey && (enCounts.get(enKey) || 0) > 1) || (trT && sepRe.test(trT)))) {
+        pushIssue(issues, 'missing_desc', 'desc');
+      }
+
+      validationMap.set(r.id, issues);
+    }
+  }
+
+  // --- Filtering & Sorting ---
+  function buildSearchMatcher() {
+    const q = filters.search;
+    if (!q) return null;
+    try {
+      let pattern = filters.regex ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (filters.exact) pattern = '^' + pattern + '$';
+      return new RegExp(pattern, filters.caseSens ? 'g' : 'gi');
+    } catch {
+      return 'INVALID_REGEX';
+    }
+  }
+
+  function applyFiltersAndSort() {
+    const matcher = buildSearchMatcher();
+    const searchInput = $('searchInput');
+    if (matcher === 'INVALID_REGEX') {
+      searchInput.style.borderColor = 'var(--err)';
+    } else {
+      searchInput.style.borderColor = '';
+    }
+
+    filteredRows = state.rows.filter(r => {
+      const issues = validationMap.get(r.id) || [];
+      const hasErr = issues.some(i => i.sev === 'err');
+      const hasWarn = issues.some(i => i.sev === 'warn');
+      const hasInfo = issues.some(i => i.sev === 'info');
+
+      if (filters.status === 'err' && !hasErr) return false;
+      if (filters.status === 'warn' && !hasWarn) return false;
+      if (filters.status === 'info' && !hasInfo) return false;
+      if (filters.status === 'any_issue' && issues.length === 0) return false;
+      if (filters.status === 'clean' && issues.length > 0) return false;
+      if (filters.status === 'modified' && !isRowModified(r)) return false;
+
+      if (filters.issue !== 'all' && !issues.some(i => i.id === filters.issue)) return false;
+
+      if (filters.pos !== 'all') {
+        if (filters.pos === '__empty__' && r.pos.trim() !== '') return false;
+        else if (filters.pos === '__invalid__' && VALID_POS.includes(r.pos.trim())) return false;
+        else if (filters.pos !== '__empty__' && filters.pos !== '__invalid__' && r.pos.trim() !== filters.pos) return false;
+      }
+
+      if (filters.desc === 'has' && !r.desc.trim()) return false;
+      if (filters.desc === 'empty' && r.desc.trim()) return false;
+
+      if (matcher && matcher !== 'INVALID_REGEX') {
+        const vals = filters.searchCol === 'all'
+          ? [r.en, r.tr, r.pos, r.desc]
+          : [r[filters.searchCol]];
+        const hit = vals.some(v => { matcher.lastIndex = 0; return matcher.test(v || ''); });
+        if (filters.invert ? hit : !hit) return false;
+      }
+
+      return true;
+    });
+
+    // Sort
+    const dir = sort.dir;
+    const sortLoc = sort.col === 'en' ? 'en' : getSortLocale();
+    filteredRows.sort((a, b) => {
+      if (sort.col === 'idx') return (a.id - b.id) * dir;
+      if (sort.col === 'issues') {
+        const score = row => {
+          const is = validationMap.get(row.id) || [];
+          return is.reduce((acc, i) => acc + (i.sev === 'err' ? 100 : i.sev === 'warn' ? 10 : 1), 0);
+        };
+        return (score(b) - score(a)) * dir;
+      }
+      const va = a[sort.col] || '';
+      const vb = b[sort.col] || '';
+      return va.localeCompare(vb, sortLoc, { sensitivity: 'base' }) * dir;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    if (page > totalPages) page = totalPages;
+  }
+
+  // --- Rendering ---
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function formatCellVisual(val, col, matcher, isExpr = false) {
+    if (!val) return '<span style="opacity:.45">—</span>';
+
+    const renderPlainSegment = (seg, isStart, isEnd) => {
+      let s = escapeHtml(seg);
+      // Invisible chars
+      s = s.replace(new RegExp(RE_INVISIBLE.source, 'g'), m => {
+        const hex = m.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+        return `<span class="vis-inv" title="U+${hex}">[U+${hex}]</span>`;
+      });
+      // NBSP (skip highlighting in French tr/desc where it is standard typography)
+      if (!(isFrenchLocale() && (col === 'tr' || col === 'desc'))) {
+        s = s.replace(/\u00A0/g, '<span class="vis-space" title="Non-breaking space (U+00A0)">NBSP</span>');
+      }
+      // Line breaks
+      s = s.replace(/\r?\n/g, '<span class="vis-inv" title="Line break">↵</span>\n');
+      // Tabs
+      s = s.replace(/\t/g, '<span class="vis-space" title="Tab">⇥</span>');
+      // Leading / trailing spaces
+      if (isStart) s = s.replace(/^( +)/, m => `<span class="vis-space" title="Leading space">${'␣'.repeat(m.length)}</span>`);
+      if (isEnd) s = s.replace(/( +)$/, m => `<span class="vis-space" title="Trailing space">${'␣'.repeat(m.length)}</span>`);
+      // Consecutive spaces outside tags
+      s = s.replace(/(^|>)([^<]+)(?=<|$)/g, (_, pre, txt) =>
+        pre + txt.replace(/ {2,}/g, sp => `<span class="vis-space" title="Multiple spaces">${'␣'.repeat(sp.length)}</span>`)
+      );
+      // Multi-term separators in en/tr (skip HTML entities like &quot; &amp;)
+      const sepTest = isExpr ? RE_MULTI_SEP_EXPR : RE_MULTI_SEP;
+      if ((col === 'en' || col === 'tr') && sepTest.test(seg)) {
+        const sepRepl = isExpr ? /(&(?:amp|lt|gt|quot);)|([;/|])/g : /(&(?:amp|lt|gt|quot);)|([,;/|])/g;
+        s = s.replace(/(^|>)([^<]+)(?=<|$)/g, (_, pre, txt) =>
+          pre + txt.replace(sepRepl, (m, ent, sep) =>
+            ent ? ent : `<span class="vis-sep" title="Multi-term separator">${sep}</span>`
+          )
+        );
+      }
+      return s;
+    };
+
+    if (matcher && matcher !== 'INVALID_REGEX' && !filters.invert && (filters.searchCol === 'all' || filters.searchCol === col)) {
+      try {
+        matcher.lastIndex = 0;
+        let out = '', last = 0, match, guard = 0;
+        while ((match = matcher.exec(val)) !== null && guard++ < 500) {
+          if (match[0].length === 0) { matcher.lastIndex++; continue; }
+          if (match.index > last) {
+            out += renderPlainSegment(val.slice(last, match.index), last === 0, false);
+          }
+          const endPos = match.index + match[0].length;
+          out += `<mark class="search-hit">${renderPlainSegment(match[0], match.index === 0, endPos === val.length)}</mark>`;
+          last = endPos;
+        }
+        if (last < val.length) {
+          out += renderPlainSegment(val.slice(last), last === 0, true);
+        }
+        return out || renderPlainSegment(val, true, true);
+      } catch {}
+    }
+
+    return renderPlainSegment(val, true, true);
+  }
+
+  function updateStatsAndDropdowns() {
+    let nErr = 0, nWarn = 0, nInfo = 0, nAny = 0, nClean = 0, nMod = 0;
+    const issueCounts = {};
+    const posCounts = {};
+
+    for (const r of state.rows) {
+      const issues = validationMap.get(r.id) || [];
+      const hasE = issues.some(i => i.sev === 'err');
+      const hasW = issues.some(i => i.sev === 'warn');
+      const hasI = issues.some(i => i.sev === 'info');
+      if (hasE) nErr++;
+      if (hasW) nWarn++;
+      if (hasI) nInfo++;
+      if (issues.length) nAny++; else nClean++;
+      if (isRowModified(r)) nMod++;
+      for (const is of issues) {
+        issueCounts[is.id] = (issueCounts[is.id] || 0) + 1;
+      }
+      const p = r.pos.trim();
+      posCounts[p] = (posCounts[p] || 0) + 1;
+    }
+
+    $('stTotal').textContent = state.rows.length;
+    $('stErr').textContent = nErr;
+    $('stWarn').textContent = nWarn;
+    $('stInfo').textContent = nInfo;
+    $('stAny').textContent = nAny;
+    $('stClean').textContent = nClean;
+    $('stMod').textContent = nMod;
+
+    // Issue filter dropdown
+    const selIssue = $('filterIssue');
+    const prevIssue = selIssue.value;
+    selIssue.innerHTML = '<option value="all">All issue types</option>';
+    for (const rule of RULES) {
+      const cnt = issueCounts[rule.id] || 0;
+      if (cnt > 0 || prevIssue === rule.id) {
+        const opt = document.createElement('option');
+        opt.value = rule.id;
+        opt.textContent = `[${rule.sev.toUpperCase()}] ${rule.label} (${cnt})`;
+        selIssue.appendChild(opt);
+      }
+    }
+    selIssue.value = prevIssue;
+
+    // POS filter dropdown
+    const selPos = $('filterPos');
+    const prevPos = selPos.value;
+    selPos.innerHTML = '<option value="all">All POS</option>';
+    const emptyCnt = posCounts[''] || 0;
+    const invCnt = state.rows.filter(r => !VALID_POS.includes(r.pos.trim())).length;
+    if (invCnt > 0) selPos.innerHTML += `<option value="__invalid__">Invalid / Empty (${invCnt})</option>`;
+    if (emptyCnt > 0) selPos.innerHTML += `<option value="__empty__">(Empty) (${emptyCnt})</option>`;
+    const allPosKeys = [...new Set([...VALID_POS, ...Object.keys(posCounts).filter(Boolean)])].sort();
+    for (const p of allPosKeys) {
+      if (posCounts[p]) {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = `${p} (${posCounts[p]})`;
+        selPos.appendChild(opt);
+      }
+    }
+    selPos.value = prevPos;
+
+    // Controls enable state
+    const hasData = state.rows.length > 0;
+    ['btnNewRow', 'btnFindReplace', 'btnBulkFix', 'btnExport', 'btnClear'].forEach(id => $(id).disabled = !hasData);
+    $('btnUndo').disabled = undoStack.length === 0;
+    $('btnRedo').disabled = redoStack.length === 0;
+    $('localeBadge').textContent = hasData ? state.locale : '—';
+    $('thTr').innerHTML = `Translation (${escapeHtml(state.locale)})<span class="sort-arrow"></span>`;
+  }
+
+  function renderTable() {
+    const hasData = state.rows.length > 0;
+    elEmpty.style.display = hasData ? 'none' : 'flex';
+    elTable.style.display = hasData ? 'table' : 'none';
+    $('pager').style.display = hasData ? 'flex' : 'none';
+    if (!hasData) {
+      $('showingCount').textContent = 'Showing 0 rows';
+      return;
+    }
+
+    const total = filteredRows.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const start = (page - 1) * pageSize;
+    const slice = filteredRows.slice(start, start + pageSize);
+    const matcher = buildSearchMatcher();
+
+    $('showingCount').textContent = `Showing ${slice.length} of ${total} matching (${state.rows.length} total)`;
+    $('pageInfo').textContent = `Page ${page} / ${totalPages}`;
+    $('btnPrevPage').disabled = page <= 1;
+    $('btnNextPage').disabled = page >= totalPages;
+
+    // Update sort arrows
+    document.querySelectorAll('thead th.sortable').forEach(th => {
+      const arrow = th.querySelector('.sort-arrow');
+      if (th.dataset.sort === sort.col) {
+        arrow.textContent = sort.dir === 1 ? '▲' : '▼';
+      } else {
+        arrow.textContent = '';
+      }
+    });
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < slice.length; i++) {
+      const r = slice[i];
+      const issues = validationMap.get(r.id) || [];
+      const hasErr = issues.some(x => x.sev === 'err');
+      const hasWarn = issues.some(x => x.sev === 'warn');
+      const hasInfo = issues.some(x => x.sev === 'info');
+      const mod = isRowModified(r);
+
+      const tr = document.createElement('tr');
+      tr.dataset.id = r.id;
+      if (mod) tr.classList.add('row-modified');
+      if (hasErr) tr.classList.add('row-has-err');
+      if (hasWarn) tr.classList.add('row-has-warn');
+      if (hasInfo) tr.classList.add('row-has-info');
+
+      const cellCls = field => {
+        const fi = issues.filter(x => x.field === field);
+        if (fi.some(x => x.sev === 'err')) return ' cell-err';
+        if (fi.some(x => x.sev === 'warn')) return ' cell-warn';
+        return '';
+      };
+
+      const posTrim = r.pos.trim();
+      const posInvalid = !VALID_POS.includes(posTrim);
+      let posOpts = VALID_POS.map(p => `<option value="${p}"${posTrim === p ? ' selected' : ''}>${p}</option>`).join('');
+      if (posInvalid) {
+        posOpts = `<option value="${escapeHtml(r.pos)}" selected>${escapeHtml(r.pos || '(empty)')}</option>` + posOpts;
+      }
+
+      const isExpr = r.pos.trim().toLowerCase() === 'expression';
+      const diffAttr = field => {
+        if (!r.orig || r[field] === r.orig[field]) return '';
+        const prev = r.orig[field] ? r.orig[field] : '(empty)';
+        return ` title="Original: ${escapeHtml(prev)}"`;
+      };
+      const changedCls = field => (r.orig && r[field] !== r.orig[field]) ? ' cell-changed' : '';
+
+      const badgesHtml = issues.map(is => {
+        const isDupeBadge = ['exact_dupe', 'dupe_en', 'dupe_tr'].includes(is.id);
+        const tip = isDupeBadge ? `${is.msg} (Click to filter matching rows)` : is.msg;
+        return `<span class="badge ${is.sev}${isDupeBadge ? ' clickable' : ''}" data-issue="${is.id}" title="${escapeHtml(tip)}">${escapeHtml(is.label)}</span>`;
+      }).join('');
+
+      const canSplit = issues.some(x => x.id === 'multi_tr');
+      const canQuickFix = issues.some(x => ['edge_space', 'multi_space', 'invisible', 'nbsp', 'newlines'].includes(x.id));
+
+      tr.innerHTML = `
+        <td class="col-chk"><input type="checkbox" class="row-chk" ${selectedIds.has(r.id) ? 'checked' : ''}></td>
+        <td class="col-num">${start + i + 1}</td>
+        <td class="col-en"><div class="cell-view${cellCls('en')}${changedCls('en')}${!r.en ? ' cell-empty' : ''}" data-field="en" dir="auto"${diffAttr('en')}>${formatCellVisual(r.en, 'en', matcher, isExpr)}</div></td>
+        <td class="col-tr"><div class="cell-view${cellCls('tr')}${changedCls('tr')}${!r.tr ? ' cell-empty' : ''}" data-field="tr" dir="auto"${diffAttr('tr')}>${formatCellVisual(r.tr, 'tr', matcher, isExpr)}</div></td>
+        <td class="col-pos"><select class="pos-select${posInvalid ? ' invalid' : ''}${changedCls('pos')}" data-field="pos"${diffAttr('pos')}>${posOpts}</select></td>
+        <td class="col-desc"><div class="cell-view${cellCls('desc')}${changedCls('desc')}${!r.desc ? ' cell-empty' : ''}" data-field="desc" dir="auto"${diffAttr('desc')}>${formatCellVisual(r.desc, 'desc', matcher, isExpr)}</div></td>
+        <td class="col-issues"><div class="issues-list">${badgesHtml}</div></td>
+        <td class="col-act">
+          <div class="row-btns">
+            ${canSplit ? '<button class="icon-btn" data-act="split" title="Split multi-term translation into separate rows">✂</button>' : ''}
+            ${canQuickFix ? '<button class="icon-btn" data-act="qfix" title="Fix spaces/invisible chars on this row">✨</button>' : ''}
+            ${mod && !r.isNew ? '<button class="icon-btn" data-act="revert" title="Revert row to original">↺</button>' : ''}
+            <button class="icon-btn" data-act="dup" title="Duplicate row">⧉</button>
+            <button class="icon-btn danger" data-act="del" title="Delete row">✕</button>
+          </div>
+        </td>
+      `;
+      frag.appendChild(tr);
+    }
+
+    elTbody.innerHTML = '';
+    elTbody.appendChild(frag);
+    updateBulkBar();
+  }
+
+  function refreshAll() {
+    validateAll();
+    updateStatsAndDropdowns();
+    applyFiltersAndSort();
+    renderTable();
+    scheduleSave();
+  }
+
+  // --- Undo / Redo & Persistence ---
+  function pushUndo() {
+    undoStack.push(JSON.stringify(state.rows));
+    if (undoStack.length > 40) undoStack.shift();
+    redoStack = [];
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(JSON.stringify(state.rows));
+    state.rows = JSON.parse(undoStack.pop());
+    selectedIds.clear();
+    refreshAll();
+    toast('Undid last change');
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(JSON.stringify(state.rows));
+    state.rows = JSON.parse(redoStack.pop());
+    selectedIds.clear();
+    refreshAll();
+    toast('Redid change');
+  }
+
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        if (state.rows.length) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          $('saveStatus').textContent = `Saved locally (${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})})`;
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          $('saveStatus').textContent = '';
+        }
+      } catch (e) {
+        $('saveStatus').textContent = 'Local backup skipped (storage full)';
+      }
+    }, 400);
+  }
+
+  function loadFromStorage() {
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+      const savedRules = localStorage.getItem(RULES_KEY);
+      if (savedRules) Object.assign(enabledRules, JSON.parse(savedRules));
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.rows) && parsed.rows.length) {
+          state = parsed;
+          $('footerInfo').textContent = `Restored session: ${state.filename || 'glossary.csv'} (${state.rows.length} rows)`;
+          refreshAll();
+        }
+      }
+    } catch {}
+  }
+
+  // --- Import ---
+  function importFile(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const text = e.target.result;
+      const parsed = parseCSV(text);
+      if (!parsed.length) {
+        toast('CSV file is empty');
+        return;
+      }
+      const header = parsed[0].map(h => h.trim());
+      let startIdx = 0;
+      let locale = 'locale';
+
+      if (header.length >= 2 && header[0].toLowerCase() === 'en') {
+        locale = header[1] || 'locale';
+        startIdx = 1;
+      } else {
+        // Infer from filename if no standard header
+        const m = file.name.match(/locale-([a-zA-Z0-9_-]+)-glossary/i);
+        if (m) locale = m[1];
+      }
+
+      const newRows = [];
+      let nextId = 1;
+      for (let i = startIdx; i < parsed.length; i++) {
+        const cols = parsed[i];
+        const r = {
+          id: nextId++,
+          en: cols[0] ?? '',
+          tr: cols[1] ?? '',
+          pos: cols[2] ?? '',
+          desc: cols[3] ?? '',
+          colMismatch: cols.length !== 4,
+          isNew: false
+        };
+        r.orig = { en: r.en, tr: r.tr, pos: r.pos, desc: r.desc };
+        newRows.push(r);
+      }
+
+      state = { filename: file.name, locale, rows: newRows, nextId };
+      undoStack = [];
+      redoStack = [];
+      selectedIds.clear();
+      page = 1;
+      resetFilters(false);
+      $('footerInfo').textContent = `Loaded "${file.name}" (${newRows.length} entries, locale: ${locale})`;
+      refreshAll();
+      toast(`Imported ${newRows.length} entries (${locale})`);
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  // --- Inline Cell Editing ---
+  elTbody.addEventListener('click', e => {
+    const badge = e.target.closest('.badge.clickable');
+    if (badge) {
+      const tr = badge.closest('tr');
+      const row = state.rows.find(r => r.id === Number(tr.dataset.id));
+      if (row) {
+        const issueId = badge.dataset.issue;
+        const col = issueId === 'dupe_tr' ? 'tr' : 'en';
+        const val = (row[col] || '').trim();
+        if (val) {
+          resetFilters(false);
+          filters.search = val;
+          filters.searchCol = col;
+          filters.exact = true;
+          $('searchInput').value = val;
+          $('searchCol').value = col;
+          $('flagExact').classList.add('active-toggle');
+          applyFiltersAndSort();
+          renderTable();
+          toast(`Filtered by ${col}="${val}"`);
+        }
+      }
+      return;
+    }
+    const cell = e.target.closest('.cell-view');
+    if (cell) {
+      startEditingCell(cell);
+      return;
+    }
+    const btn = e.target.closest('button[data-act]');
+    if (btn) {
+      const tr = btn.closest('tr');
+      const id = Number(tr.dataset.id);
+      handleRowAction(id, btn.dataset.act);
+    }
+  });
+
+  const EDIT_FIELDS = ['en', 'tr', 'pos', 'desc'];
+  function focusCellByIdAndField(rowId, field) {
+    const tr = elTbody.querySelector(`tr[data-id="${rowId}"]`);
+    if (!tr) return;
+    if (field === 'pos') {
+      const sel = tr.querySelector('.pos-select');
+      if (sel) sel.focus();
+    } else {
+      const div = tr.querySelector(`.cell-view[data-field="${field}"]`);
+      if (div) startEditingCell(div);
+    }
+  }
+
+  function getAdjacentCell(rowId, field, delta) {
+    const visibleTrs = [...elTbody.querySelectorAll('tr[data-id]')];
+    const rowIdx = visibleTrs.findIndex(t => Number(t.dataset.id) === rowId);
+    const fIdx = EDIT_FIELDS.indexOf(field);
+    if (rowIdx === -1 || fIdx === -1) return null;
+    let nextF = fIdx + delta;
+    let nextR = rowIdx;
+    if (nextF >= EDIT_FIELDS.length) { nextF = 0; nextR++; }
+    else if (nextF < 0) { nextF = EDIT_FIELDS.length - 1; nextR--; }
+    if (nextR < 0 || nextR >= visibleTrs.length) return null;
+    return { rowId: Number(visibleTrs[nextR].dataset.id), field: EDIT_FIELDS[nextF] };
+  }
+
+  elTbody.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && e.target.classList.contains('pos-select')) {
+      const tr = e.target.closest('tr');
+      const next = getAdjacentCell(Number(tr.dataset.id), 'pos', e.shiftKey ? -1 : 1);
+      if (next) {
+        e.preventDefault();
+        focusCellByIdAndField(next.rowId, next.field);
+      }
+    }
+  });
+
+  elTbody.addEventListener('change', e => {
+    if (e.target.classList.contains('pos-select')) {
+      const id = Number(e.target.closest('tr').dataset.id);
+      const row = state.rows.find(r => r.id === id);
+      if (row && row.pos !== e.target.value) {
+        pushUndo();
+        row.pos = e.target.value;
+        refreshAll();
+        focusCellByIdAndField(id, 'pos');
+      }
+    } else if (e.target.classList.contains('row-chk')) {
+      const id = Number(e.target.closest('tr').dataset.id);
+      if (e.target.checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      updateBulkBar();
+    }
+  });
+
+  function startEditingCell(cellDiv) {
+    if (cellDiv.querySelector('textarea')) return;
+    const tr = cellDiv.closest('tr');
+    const id = Number(tr.dataset.id);
+    const field = cellDiv.dataset.field;
+    const row = state.rows.find(r => r.id === id);
+    if (!row) return;
+
+    const ta = document.createElement('textarea');
+    ta.className = 'cell-input';
+    ta.dir = 'auto';
+    ta.value = row[field];
+    ta.rows = Math.max(1, Math.min(4, Math.ceil((row[field].length || 1) / 36)));
+
+    cellDiv.replaceWith(ta);
+    ta.focus();
+    ta.select();
+
+    let committed = false;
+    const commit = (save) => {
+      if (committed) return;
+      committed = true;
+      if (save && ta.value !== row[field]) {
+        pushUndo();
+        row[field] = ta.value;
+        refreshAll();
+      } else {
+        renderTable();
+      }
+    };
+
+    ta.addEventListener('blur', () => commit(true));
+    ta.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        commit(false);
+      } else if (ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        commit(true);
+      } else if (ev.key === 'Tab') {
+        ev.preventDefault();
+        const next = getAdjacentCell(id, field, ev.shiftKey ? -1 : 1);
+        commit(true);
+        if (next) focusCellByIdAndField(next.rowId, next.field);
+      }
+    });
+  }
+
+  // --- Row Actions ---
+  function cleanString(s, mode) {
+    if (mode === 'trim') return s.trim();
+    if (mode === 'spaces') return s.replace(/[ \t]{2,}/g, ' ').replace(/\t/g, ' ');
+    if (mode === 'invisible') return s.replace(new RegExp(RE_INVISIBLE.source, 'g'), '');
+    if (mode === 'nbsp') return s.replace(/\u00A0/g, ' ');
+    if (mode === 'newlines') return s.replace(/\r?\n/g, ' ');
+    return s;
+  }
+
+  function handleRowAction(id, act) {
+    const idx = state.rows.findIndex(r => r.id === id);
+    if (idx === -1) return;
+    const r = state.rows[idx];
+
+    if (act === 'del') {
+      pushUndo();
+      state.rows.splice(idx, 1);
+      selectedIds.delete(id);
+      refreshAll();
+      toast('Row deleted');
+    } else if (act === 'dup') {
+      pushUndo();
+      const copy = {
+        id: state.nextId++,
+        en: r.en, tr: r.tr, pos: r.pos, desc: r.desc,
+        orig: null, colMismatch: false, isNew: true
+      };
+      state.rows.splice(idx + 1, 0, copy);
+      refreshAll();
+      toast('Row duplicated');
+    } else if (act === 'revert') {
+      if (!r.orig) return;
+      pushUndo();
+      r.en = r.orig.en; r.tr = r.orig.tr; r.pos = r.orig.pos; r.desc = r.orig.desc;
+      refreshAll();
+      toast('Row reverted');
+    } else if (act === 'qfix') {
+      pushUndo();
+      const fr = isFrenchLocale();
+      for (const f of ['en', 'tr', 'pos', 'desc']) {
+        let v = cleanString(r[f], 'invisible');
+        if (!(fr && (f === 'tr' || f === 'desc'))) v = cleanString(v, 'nbsp');
+        v = cleanString(cleanString(cleanString(v, 'newlines'), 'spaces'), 'trim');
+        r[f] = v;
+      }
+      refreshAll();
+      toast('Cleaned row formatting');
+    } else if (act === 'split') {
+      const splitRe = r.pos.trim().toLowerCase() === 'expression' ? /[;/|]/ : /[,;/|]/;
+      const parts = r.tr.split(splitRe).map(s => s.trim()).filter(Boolean);
+      if (parts.length < 2) return;
+      pushUndo();
+      r.tr = parts[0];
+      const extras = parts.slice(1).map(p => ({
+        id: state.nextId++,
+        en: r.en, tr: p, pos: r.pos, desc: r.desc,
+        orig: null, colMismatch: false, isNew: true
+      }));
+      state.rows.splice(idx + 1, 0, ...extras);
+      refreshAll();
+      toast(`Split into ${parts.length} entries`);
+    }
+  }
+
+  // --- Bulk Auto-Fix ---
+  function runBulkFix(mode, targetRows) {
+    const rows = targetRows || state.rows;
+    let changed = 0;
+    pushUndo();
+
+    if (mode === 'dedupe') {
+      const seen = new Map();
+      const toKeep = [];
+      for (const r of state.rows) {
+        const key = r.en.trim().toLowerCase() + '\0' + r.pos.trim().toLowerCase() + '\0' + r.tr.trim().toLowerCase();
+        if (!r.en.trim()) { toKeep.push(r); continue; }
+        if (!seen.has(key)) {
+          seen.set(key, toKeep.length);
+          toKeep.push(r);
+        } else {
+          // Keep whichever has description
+          const prevIdx = seen.get(key);
+          if (!toKeep[prevIdx].desc.trim() && r.desc.trim()) {
+            toKeep[prevIdx] = r;
+          }
+          changed++;
+        }
+      }
+      if (changed) { state.rows = toKeep; selectedIds.clear(); }
+    } else {
+      const ops = mode === 'all_safe' ? ['invisible', 'nbsp', 'newlines', 'spaces', 'trim', 'pos'] : [mode];
+      const skipFrNbsp = mode === 'all_safe' && isFrenchLocale();
+      for (const r of rows) {
+        let rowChanged = false;
+        for (const op of ops) {
+          if (op === 'pos') {
+            const np = r.pos.trim().toLowerCase();
+            if (np !== r.pos) { r.pos = np; rowChanged = true; }
+          } else {
+            for (const f of ['en', 'tr', 'pos', 'desc']) {
+              if (op === 'nbsp' && skipFrNbsp && (f === 'tr' || f === 'desc')) continue;
+              const nv = cleanString(r[f], op);
+              if (nv !== r[f]) { r[f] = nv; rowChanged = true; }
+            }
+          }
+        }
+        if (rowChanged) changed++;
+      }
+    }
+
+    if (changed === 0) {
+      undoStack.pop();
+      toast('No matching issues found to fix');
+    } else {
+      refreshAll();
+      toast(`Updated ${changed} row(s)`);
+    }
+  }
+
+  // --- Bulk Selection ---
+  function updateBulkBar() {
+    const bar = $('bulkBar');
+    $('selectedCount').textContent = selectedIds.size;
+    bar.classList.toggle('visible', selectedIds.size > 0);
+    const visibleIds = filteredRows.slice((page - 1) * pageSize, page * pageSize).map(r => r.id);
+    $('chkAll').checked = visibleIds.length > 0 && visibleIds.every(id => selectedIds.has(id));
+  }
+
+  $('chkAll').addEventListener('change', e => {
+    const visible = filteredRows.slice((page - 1) * pageSize, page * pageSize);
+    if (e.target.checked) visible.forEach(r => selectedIds.add(r.id));
+    else visible.forEach(r => selectedIds.delete(r.id));
+    renderTable();
+  });
+
+  $('btnClearSel').addEventListener('click', () => { selectedIds.clear(); renderTable(); });
+  $('btnBulkDelete').addEventListener('click', () => {
+    if (!selectedIds.size) return;
+    pushUndo();
+    const count = selectedIds.size;
+    state.rows = state.rows.filter(r => !selectedIds.has(r.id));
+    selectedIds.clear();
+    refreshAll();
+    toast(`Deleted ${count} row(s)`);
+  });
+  $('btnBulkRevert').addEventListener('click', () => {
+    pushUndo();
+    let c = 0;
+    for (const r of state.rows) {
+      if (selectedIds.has(r.id) && r.orig) {
+        r.en = r.orig.en; r.tr = r.orig.tr; r.pos = r.orig.pos; r.desc = r.orig.desc;
+        c++;
+      }
+    }
+    refreshAll();
+    toast(`Reverted ${c} row(s)`);
+  });
+  $('btnBulkFixSelected').addEventListener('click', () => {
+    const rows = state.rows.filter(r => selectedIds.has(r.id));
+    runBulkFix('all_safe', rows);
+  });
+  const bulkPosSelect = $('bulkPosSelect');
+  VALID_POS.forEach(p => {
+    const o = document.createElement('option');
+    o.value = p; o.textContent = p;
+    bulkPosSelect.appendChild(o);
+  });
+  bulkPosSelect.addEventListener('change', () => {
+    const val = bulkPosSelect.value;
+    if (!val) return;
+    pushUndo();
+    let c = 0;
+    for (const r of state.rows) {
+      if (selectedIds.has(r.id)) { r.pos = val; c++; }
+    }
+    bulkPosSelect.value = '';
+    refreshAll();
+    toast(`Set POS="${val}" on ${c} row(s)`);
+  });
+
+  // --- Export ---
+  function downloadText(content, filename, mime = 'text/csv;charset=utf-8') {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function buildAuditReport() {
+    const lines = [
+      `GlotPress Glossary Audit Report`,
+      `File: ${state.filename || 'untitled.csv'}`,
+      `Locale: ${state.locale}`,
+      `Total Entries: ${state.rows.length}`,
+      `Generated: ${new Date().toISOString()}`,
+      `========================================\n`
+    ];
+    let idx = 0;
+    for (const r of state.rows) {
+      idx++;
+      const issues = validationMap.get(r.id) || [];
+      if (!issues.length) continue;
+      lines.push(`Row #${idx}: "${r.en}" -> "${r.tr}" [${r.pos}]`);
+      for (const is of issues) {
+        lines.push(`  - [${is.sev.toUpperCase()}] ${is.label}: ${is.msg}`);
+      }
+    }
+    return lines.join('\n');
+  }
+
+  // --- Find & Replace ---
+  function getFRRegex() {
+    const pat = $('frFind').value;
+    if (!pat) return null;
+    try {
+      const src = $('frRegex').checked ? pat : pat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(src, $('frCase').checked ? 'g' : 'gi');
+    } catch {
+      return 'INVALID';
+    }
+  }
+
+  function updateFRPreview() {
+    const re = getFRRegex();
+    const el = $('frPreview');
+    if (!re) { el.textContent = 'Enter a search pattern to preview matches.'; return; }
+    if (re === 'INVALID') { el.innerHTML = '<span style="color:var(--err)">Invalid RegEx pattern</span>'; return; }
+    const target = $('frFiltered').checked ? filteredRows : state.rows;
+    const col = $('frCol').value;
+    const cols = col === 'all' ? ['en', 'tr', 'pos', 'desc'] : [col];
+    let hits = 0, rowHits = 0;
+    for (const r of target) {
+      let rh = false;
+      for (const c of cols) {
+        const m = (r[c] || '').match(re);
+        if (m) { hits += m.length; rh = true; }
+      }
+      if (rh) rowHits++;
+    }
+    el.textContent = `Found ${hits} match(es) across ${rowHits} row(s).`;
+  }
+
+  $('btnApplyFR').addEventListener('click', () => {
+    const re = getFRRegex();
+    if (!re || re === 'INVALID') return;
+    const rep = $('frReplace').value;
+    const target = $('frFiltered').checked ? filteredRows : state.rows;
+    const col = $('frCol').value;
+    const cols = col === 'all' ? ['en', 'tr', 'pos', 'desc'] : [col];
+    pushUndo();
+    let changed = 0;
+    for (const r of target) {
+      let rc = false;
+      for (const c of cols) {
+        const nv = (r[c] || '').replace(re, rep);
+        if (nv !== r[c]) { r[c] = nv; rc = true; }
+      }
+      if (rc) changed++;
+    }
+    if (!changed) undoStack.pop();
+    closeModal('frModal');
+    refreshAll();
+    toast(`Replaced in ${changed} row(s)`);
+  });
+
+  ['frFind', 'frReplace', 'frCol', 'frCase', 'frRegex', 'frFiltered'].forEach(id => {
+    $(id).addEventListener('input', updateFRPreview);
+    $(id).addEventListener('change', updateFRPreview);
+  });
+
+  // --- Rules Modal ---
+  function renderRulesModal() {
+    const box = $('rulesList');
+    box.innerHTML = '';
+    for (const r of RULES) {
+      const lbl = document.createElement('label');
+      lbl.style.cssText = 'display:flex; align-items:flex-start; gap:8px; cursor:pointer;';
+      lbl.innerHTML = `
+        <input type="checkbox" data-rule="${r.id}" ${enabledRules[r.id] ? 'checked' : ''} style="margin-top:2px;">
+        <div>
+          <span class="badge ${r.sev}" style="margin-right:5px;">${r.sev.toUpperCase()}</span>
+          <strong>${r.label}</strong>
+          <div style="font-size:11.5px; color:var(--text-muted);">${r.desc}</div>
+        </div>
+      `;
+      box.appendChild(lbl);
+    }
+  }
+  $('rulesList').addEventListener('change', e => {
+    const id = e.target.dataset.rule;
+    if (!id) return;
+    enabledRules[id] = e.target.checked;
+    localStorage.setItem(RULES_KEY, JSON.stringify(enabledRules));
+    refreshAll();
+  });
+  $('btnRulesAll').addEventListener('click', () => {
+    RULES.forEach(r => enabledRules[r.id] = true);
+    localStorage.setItem(RULES_KEY, JSON.stringify(enabledRules));
+    renderRulesModal();
+    refreshAll();
+  });
+
+  // --- UI Wiring ---
+  function openModal(id) { $(id).classList.add('open'); }
+  function closeModal(id) { $(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => {
+    if (e.target === m) m.classList.remove('open');
+  }));
+
+  function setupDropdown(btnId, menuId) {
+    const btn = $(btnId), menu = $(menuId);
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      document.querySelectorAll('.dropdown-menu.open').forEach(m => { if (m !== menu) m.classList.remove('open'); });
+      menu.classList.toggle('open');
+    });
+  }
+  setupDropdown('btnBulkFix', 'bulkFixMenu');
+  setupDropdown('btnExport', 'exportMenu');
+  document.addEventListener('click', () => document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open')));
+
+  $('bulkFixMenu').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-fix]');
+    if (!btn) return;
+    runBulkFix(btn.dataset.fix);
+  });
+
+  $('exportMenu').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-export]');
+    if (!btn) return;
+    const mode = btn.dataset.export;
+    const base = (state.filename || `locale-${state.locale}-glossary.csv`).replace(/\.csv$/i, '');
+    if (mode === 'all') downloadText(buildCSV(state.rows, false), `${base}-fixed.csv`);
+    else if (mode === 'filtered') downloadText(buildCSV(filteredRows, false), `${base}-filtered.csv`);
+    else if (mode === 'all_bom') downloadText(buildCSV(state.rows, true), `${base}-excel.csv`);
+    else if (mode === 'copy') {
+      navigator.clipboard.writeText(buildCSV(state.rows, false)).then(() => toast('CSV copied to clipboard'));
+    } else if (mode === 'report') {
+      downloadText(buildAuditReport(), `${base}-audit-report.txt`, 'text/plain;charset=utf-8');
+    }
+  });
+
+  $('btnImport').addEventListener('click', () => $('fileInput').click());
+  $('btnImportEmpty').addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', e => {
+    if (e.target.files[0]) importFile(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  $('btnNewRow').addEventListener('click', () => {
+    pushUndo();
+    const nr = { id: state.nextId++, en: '', tr: '', pos: 'noun', desc: '', orig: null, colMismatch: false, isNew: true };
+    state.rows.unshift(nr);
+    page = 1;
+    refreshAll();
+    toast('Added new row at top');
+  });
+
+  $('btnUndo').addEventListener('click', undo);
+  $('btnRedo').addEventListener('click', redo);
+  $('btnFindReplace').addEventListener('click', () => { openModal('frModal'); $('frFind').focus(); updateFRPreview(); });
+  $('btnSettings').addEventListener('click', () => { renderRulesModal(); openModal('rulesModal'); });
+
+  $('btnTheme').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem(THEME_KEY, next);
+  });
+
+  $('btnClear').addEventListener('click', () => {
+    if (!confirm('Clear current glossary session and local backup?')) return;
+    state = { filename: '', locale: 'locale', rows: [], nextId: 1 };
+    undoStack = []; redoStack = []; selectedIds.clear();
+    localStorage.removeItem(STORAGE_KEY);
+    $('footerInfo').textContent = 'Session cleared.';
+    refreshAll();
+  });
+
+  $('localeBadge').addEventListener('click', () => {
+    if (!state.rows.length) return;
+    const val = prompt('Set GlotPress locale column header (e.g., uk, de, fr, pt_BR):', state.locale);
+    if (val && val.trim()) {
+      state.locale = val.trim();
+      refreshAll();
+    }
+  });
+
+  // Stats pills filter
+  $('statsBar').addEventListener('click', e => {
+    const pill = e.target.closest('.stat-pill[data-status]');
+    if (!pill) return;
+    document.querySelectorAll('.stat-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    filters.status = pill.dataset.status;
+    page = 1;
+    applyFiltersAndSort();
+    renderTable();
+  });
+
+  // Search & filter controls
+  let searchTimer = null;
+  $('searchInput').addEventListener('input', e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      filters.search = e.target.value;
+      page = 1;
+      applyFiltersAndSort();
+      renderTable();
+    }, 120);
+  });
+
+  function toggleFlag(btnId, key) {
+    $(btnId).addEventListener('click', () => {
+      filters[key] = !filters[key];
+      $(btnId).classList.toggle('active-toggle', filters[key]);
+      page = 1;
+      applyFiltersAndSort();
+      renderTable();
+    });
+  }
+  toggleFlag('flagCase', 'caseSens');
+  toggleFlag('flagRegex', 'regex');
+  toggleFlag('flagExact', 'exact');
+  toggleFlag('flagInvert', 'invert');
+
+  ['searchCol', 'filterIssue', 'filterPos', 'filterDesc'].forEach(id => {
+    $(id).addEventListener('change', e => {
+      const map = { searchCol: 'searchCol', filterIssue: 'issue', filterPos: 'pos', filterDesc: 'desc' };
+      filters[map[id]] = e.target.value;
+      page = 1;
+      applyFiltersAndSort();
+      renderTable();
+    });
+  });
+
+  function resetFilters(doRender = true) {
+    filters = { search: '', searchCol: 'all', caseSens: false, regex: false, exact: false, invert: false, status: 'all', issue: 'all', pos: 'all', desc: 'all' };
+    $('searchInput').value = '';
+    $('searchCol').value = 'all';
+    $('filterIssue').value = 'all';
+    $('filterPos').value = 'all';
+    $('filterDesc').value = 'all';
+    ['flagCase', 'flagRegex', 'flagExact', 'flagInvert'].forEach(id => $(id).classList.remove('active-toggle'));
+    document.querySelectorAll('.stat-pill').forEach(p => p.classList.toggle('active', p.dataset.status === 'all'));
+    page = 1;
+    if (doRender) { applyFiltersAndSort(); renderTable(); }
+  }
+  $('btnResetFilters').addEventListener('click', () => resetFilters(true));
+
+  // Sorting
+  document.querySelectorAll('thead th.sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.sort;
+      if (sort.col === col) sort.dir *= -1;
+      else { sort.col = col; sort.dir = 1; }
+      applyFiltersAndSort();
+      renderTable();
+    });
+  });
+
+  // Pagination
+  $('pageSize').addEventListener('change', e => { pageSize = Number(e.target.value); page = 1; renderTable(); });
+  $('btnPrevPage').addEventListener('click', () => { if (page > 1) { page--; renderTable(); $('tableWrap').scrollTop = 0; } });
+  $('btnNextPage').addEventListener('click', () => {
+    const tp = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    if (page < tp) { page++; renderTable(); $('tableWrap').scrollTop = 0; }
+  });
+
+  // Drag & Drop
+  let dragDepth = 0;
+  window.addEventListener('dragenter', e => { e.preventDefault(); dragDepth++; $('dropOverlay').classList.add('active'); });
+  window.addEventListener('dragover', e => e.preventDefault());
+  window.addEventListener('dragleave', () => { dragDepth--; if (dragDepth <= 0) { dragDepth = 0; $('dropOverlay').classList.remove('active'); } });
+  window.addEventListener('drop', e => {
+    e.preventDefault(); dragDepth = 0; $('dropOverlay').classList.remove('active');
+    const f = e.dataTransfer.files[0];
+    if (f) importFile(f);
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', e => {
+    const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+      e.preventDefault(); $('searchInput').focus(); $('searchInput').select();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
+      e.preventDefault(); if (state.rows.length) { openModal('frModal'); $('frFind').focus(); }
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
+      e.preventDefault(); if (e.shiftKey) redo(); else undo();
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !inField) {
+      e.preventDefault(); redo();
+    }
+  });
+
+  // Toast helper
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  loadFromStorage();
+})();
+</script>
+</body>
+</html>
