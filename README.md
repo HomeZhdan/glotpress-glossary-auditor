@@ -16,7 +16,7 @@ All changes are automatically backed up in your browser's `localStorage` until y
 Rules are grouped by severity and can be toggled individually via the **Rules** button:
 
 * **Errors:** Empty original or translation, exact duplicates (`en + POS + translation`), invalid/empty POS, invisible/control characters (preserves ZWNJ/ZWJ/LRM/RLM), embedded line breaks, CSV column count mismatch.
-* **Warnings:** Non-breaking spaces (NBSP; allowed in French translations/descriptions), multi-term originals or translations (`, ; / |`), leading/trailing spaces, consecutive spaces or tabs, trailing punctuation mismatches (script-aware), unmatched brackets/quotes, mixed Latin/Cyrillic characters within a word, HTML/Markdown formatting.
+* **Warnings:** Non-breaking spaces (NBSP; allowed in French translations/descriptions), multi-term originals or translations (`, ; / |`), leading/trailing spaces, consecutive spaces or tabs, trailing punctuation mismatches (script-aware), unmatched brackets/quotes, mixed scripts within a word (32 Unicode scripts, e.g. Latin+Cyrillic, Devanagari+Gujarati; ignores Japanese Han/Hiragana/Katakana), HTML/Markdown formatting.
 * **Info:** Untranslated terms (ignores all-caps acronyms and abbreviations), parenthetical notes in translations, long entries (>60 chars), missing descriptions for duplicates/multi-term entries, plus optional checks for duplicate `en`, duplicate translations, and case mismatches.
 
 ## Features
