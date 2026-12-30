@@ -788,6 +788,7 @@
     { id: 'punct_mismatch', sev: 'warn', label: 'Punctuation', desc: 'Trailing punctuation mismatch between en and translation.' },
     { id: 'brackets', sev: 'warn', label: 'Unmatched brackets', desc: 'Unbalanced (), [], or "" in a field.' },
     { id: 'mixed_script', sev: 'warn', label: 'Mixed scripts', desc: 'Single word mixes characters from different writing systems (e.g. Latin+Cyrillic, Devanagari+Gujarati).' },
+    { id: 'unexpected_script', sev: 'warn', label: 'Unexpected script', desc: 'Translation contains characters from a writing system not expected for the current locale (allows Latin for brand/API names).' },
     { id: 'html_md', sev: 'warn', label: 'HTML/Markdown', desc: 'Term or translation contains HTML tags or Markdown formatting.' },
     { id: 'untranslated', sev: 'info', label: 'Untranslated', desc: 'Translation is identical to original (en). Ignores all-caps acronyms and abbreviations.' },
     { id: 'paren_note', sev: 'info', label: 'Note in trans', desc: 'Translation contains parenthetical text (...) that may belong in Description.' },
@@ -985,6 +986,82 @@
     return null;
   }
 
+  const LOCALE_SCRIPTS = {
+    // Cyrillic
+    uk: ['Cyrillic'], ru: ['Cyrillic'], be: ['Cyrillic'], bg: ['Cyrillic'], mk: ['Cyrillic'],
+    kk: ['Cyrillic'], ky: ['Cyrillic'], kir: ['Cyrillic'], tg: ['Cyrillic'], tt: ['Cyrillic'], ba: ['Cyrillic'],
+    os: ['Cyrillic'], sah: ['Cyrillic'], cv: ['Cyrillic'], ab: ['Cyrillic'], ce: ['Cyrillic'],
+    // Dual Latin/Cyrillic
+    sr: ['Cyrillic'], bs: ['Cyrillic'], uz: ['Cyrillic'], az: ['Cyrillic'], tk: ['Cyrillic'],
+    cnr: ['Cyrillic'], sh: ['Cyrillic'], crh: ['Cyrillic'],
+    // Mongolian
+    mn: ['Cyrillic', 'Mongolian'],
+    // Greek
+    el: ['Greek'],
+    // Indic
+    hi: ['Devanagari'], mr: ['Devanagari'], ne: ['Devanagari'], sa: ['Devanagari'],
+    mai: ['Devanagari'], bho: ['Devanagari'], kok: ['Devanagari'], doi: ['Devanagari'],
+    brx: ['Devanagari'], mag: ['Devanagari'], new: ['Devanagari'], raj: ['Devanagari'],
+    gu: ['Gujarati'],
+    kn: ['Kannada'], tcy: ['Kannada'],
+    bn: ['Bengali'], as: ['Bengali'], bpy: ['Bengali'], mni: ['Bengali'],
+    pa: ['Gurmukhi'],
+    or: ['Oriya'],
+    ta: ['Tamil'],
+    te: ['Telugu'],
+    ml: ['Malayalam'],
+    si: ['Sinhala'],
+    // Arabic / Hebrew / Syriac / Thaana
+    ar: ['Arabic'], ary: ['Arabic'], arz: ['Arabic'], fa: ['Arabic'], ur: ['Arabic'],
+    ps: ['Arabic'], ckb: ['Arabic'], ug: ['Arabic'], bal: ['Arabic'], bgn: ['Arabic'],
+    glk: ['Arabic'], haz: ['Arabic'], lrc: ['Arabic'], mzn: ['Arabic'], pnb: ['Arabic'],
+    skr: ['Arabic'], sd: ['Arabic', 'Devanagari'], ks: ['Arabic', 'Devanagari'],
+    he: ['Hebrew'], yi: ['Hebrew'],
+    syr: ['Syriac'],
+    dv: ['Thaana'],
+    // Southeast & Central Asian
+    th: ['Thai'], lo: ['Lao'], my: ['Myanmar'], mya: ['Myanmar'], shn: ['Myanmar'],
+    km: ['Khmer'], bo: ['Tibetan'], dz: ['Tibetan'],
+    // Caucasian & African
+    hy: ['Armenian'], ka: ['Georgian'], am: ['Ethiopic'], ti: ['Ethiopic'],
+    // East Asian
+    ko: ['Hangul', 'Han'],
+    zh: ['Han', 'Bopomofo'], yue: ['Han'], nan: ['Han'], hak: ['Han'], wuu: ['Han'],
+    ja: ['Han', 'Hiragana', 'Katakana'],
+    // Americas
+    chr: ['Cherokee']
+  };
+  const LATIN_LOCALES = new Set([
+    'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'cs', 'sk', 'hu', 'ro', 'sv', 'da',
+    'nb', 'nn', 'no', 'fi', 'et', 'lv', 'lt', 'hr', 'sl', 'sq', 'tr', 'vi', 'id', 'ms',
+    'tl', 'fil', 'sw', 'af', 'ca', 'eu', 'gl', 'cy', 'ga', 'gd', 'is', 'mt', 'eo', 'la',
+    'oc', 'br', 'ast', 'an', 'fy', 'lb', 'fo', 'kl', 'mi', 'haw', 'sm', 'to', 'jv', 'su',
+    'ceb', 'war', 'ilo', 'mg', 'ha', 'yo', 'ig', 'zu', 'xh', 'st', 'tn', 'sn', 'rw', 'rn',
+    'lg', 'ny', 'so', 'om', 'gn', 'qu', 'ay', 'ht', 'pap', 'kab', 'fur', 'sc', 'scn',
+    'vec', 'lmo', 'pms', 'nap', 'co', 'rm', 'hsb', 'dsb', 'csb', 'szl', 'srd', 'roh',
+    'rup', 'vls', 'wa', 'pcd', 'frp', 'gsw', 'nds', 'bar', 'ksh', 'pfl', 'als'
+  ]);
+
+  function getAllowedScriptsForLocale(locale) {
+    const raw = (locale || '').trim().toLowerCase().replace(/-/g, '_');
+    if (!raw || raw === 'locale') return null;
+    const base = raw.split('_')[0];
+    if (LOCALE_SCRIPTS[raw]) return new Set(['Latin', ...LOCALE_SCRIPTS[raw]]);
+    if (LOCALE_SCRIPTS[base]) return new Set(['Latin', ...LOCALE_SCRIPTS[base]]);
+    if (LATIN_LOCALES.has(base)) return new Set(['Latin']);
+    return null;
+  }
+
+  function getUnexpectedScripts(s, locale) {
+    const allowed = getAllowedScriptsForLocale(locale);
+    if (!allowed) return null;
+    const unexpected = [];
+    for (const [name, re] of SCRIPT_CHECKS) {
+      if (!allowed.has(name) && re.test(s)) unexpected.push(name);
+    }
+    return unexpected.length ? unexpected : null;
+  }
+
   function isRowModified(r) {
     if (r.isNew) return true;
     if (!r.orig) return false;
@@ -1099,6 +1176,12 @@
       if (fMulti.length) pushIssue(issues, 'multi_space', fMulti[0], `Multiple spaces/tabs in: ${fMulti.join(', ')}`);
       if (fBrk.length) pushIssue(issues, 'brackets', fBrk[0], `Unmatched brackets/quotes in: ${fBrk.join(', ')}`);
       if (fMix.length) pushIssue(issues, 'mixed_script', fMix[0], `Mixed scripts (${[...new Set(fMixScripts)].join(', ')}) in one word (${fMix.join(', ')})`);
+      if (trT) {
+        const unexp = getUnexpectedScripts(trT, state.locale);
+        if (unexp) {
+          pushIssue(issues, 'unexpected_script', 'tr', `Unexpected script for "${state.locale}": ${unexp.join(', ')}`);
+        }
+      }
 
       const sepRe = posKey === 'expression' ? RE_MULTI_SEP_EXPR : RE_MULTI_SEP;
       if (enT && sepRe.test(enT)) {
