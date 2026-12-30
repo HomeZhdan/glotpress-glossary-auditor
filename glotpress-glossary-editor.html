@@ -2332,31 +2332,65 @@
 
   loadFromStorage();
 
-  // --- Integration with GlotPress AI Helper extension via postMessage ---
-  window.addEventListener('message', event => {
-    if (!window.opener || event.source !== window.opener) return;
-    const data = event.data;
-    if (!data || data.type !== 'GP_AUDITOR_LOAD_CSV' || typeof data.csv !== 'string') return;
-    const ok = importCSVText(data.csv, data.filename || '', data.locale || '');
-    if (ok) {
+  // --- Integration with GlotPress AI Helper extension via URL hash (#gp_data=...) ---
+  function base64UrlToBytes(b64url) {
+    let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  async function decodeHashPayload(encoded) {
+    if (!encoded) return null;
+    let isGzip = false;
+    let body = encoded;
+    if (encoded.startsWith('gz.')) {
+      isGzip = true;
+      body = encoded.slice(3);
+    } else if (encoded.startsWith('raw.')) {
+      body = encoded.slice(4);
+    }
+    const bytes = base64UrlToBytes(body);
+    let jsonText = '';
+    if (isGzip) {
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('DecompressionStream is not supported in this browser');
+      }
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      jsonText = await new Response(stream).text();
+    } else {
+      jsonText = new TextDecoder('utf-8').decode(bytes);
+    }
+    return JSON.parse(jsonText);
+  }
+
+  async function tryLoadFromHash() {
+    const rawHash = window.location.hash || '';
+    if (!rawHash || rawHash.length < 2) return;
+    const params = new URLSearchParams(rawHash.slice(1));
+    const encoded = params.get('gp_data');
+    if (!encoded) return;
+    try {
+      const payload = await decodeHashPayload(encoded);
+      if (payload && typeof payload.csv === 'string') {
+        importCSVText(payload.csv, payload.filename || '', payload.locale || '');
+      }
+    } catch (err) {
+      console.error('Failed to load glossary from URL hash:', err);
+      toast('Failed to load glossary from link');
+    } finally {
       try {
-        event.source.postMessage({ type: 'GP_AUDITOR_LOADED' }, event.origin === 'null' ? '*' : event.origin);
-      } catch {}
-      try {
-        const url = new URL(window.location.href);
-        if (url.searchParams.has('source')) {
-          url.searchParams.delete('source');
-          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-        }
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
       } catch {}
     }
-  });
-
-  if (window.opener) {
-    try {
-      window.opener.postMessage({ type: 'GP_AUDITOR_READY' }, '*');
-    } catch {}
   }
+
+  tryLoadFromHash();
+  window.addEventListener('hashchange', tryLoadFromHash);
 })();
 </script>
 </body>
