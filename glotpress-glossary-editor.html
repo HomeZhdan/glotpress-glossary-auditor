@@ -1622,54 +1622,59 @@
   }
 
   // --- Import ---
+  function importCSVText(text, filename, explicitLocale = '') {
+    const parsed = parseCSV(text);
+    if (!parsed.length) {
+      toast('CSV file is empty');
+      return false;
+    }
+    const header = parsed[0].map(h => h.trim());
+    let startIdx = 0;
+    let locale = explicitLocale || 'locale';
+
+    if (header.length >= 2 && header[0].toLowerCase() === 'en') {
+      locale = header[1] || explicitLocale || 'locale';
+      startIdx = 1;
+    } else if (!explicitLocale && filename) {
+      // Infer from filename if no standard header
+      const m = filename.match(/locale-([a-zA-Z0-9_-]+)-glossary/i);
+      if (m) locale = m[1];
+    }
+
+    const newRows = [];
+    let nextId = 1;
+    for (let i = startIdx; i < parsed.length; i++) {
+      const cols = parsed[i];
+      const r = {
+        id: nextId++,
+        en: cols[0] ?? '',
+        tr: cols[1] ?? '',
+        pos: cols[2] ?? '',
+        desc: cols[3] ?? '',
+        colMismatch: cols.length !== 4,
+        isNew: false
+      };
+      r.orig = { en: r.en, tr: r.tr, pos: r.pos, desc: r.desc };
+      newRows.push(r);
+    }
+
+    const safeFilename = filename || `locale-${locale}-glossary.csv`;
+    state = { filename: safeFilename, locale, rows: newRows, nextId };
+    undoStack = [];
+    redoStack = [];
+    selectedIds.clear();
+    page = 1;
+    resetFilters(false);
+    $('footerInfo').textContent = `Loaded "${safeFilename}" (${newRows.length} entries, locale: ${locale})`;
+    refreshAll();
+    toast(`Imported ${newRows.length} entries (${locale})`);
+    return true;
+  }
+
   function importFile(file) {
     const reader = new FileReader();
     reader.onload = e => {
-      const text = e.target.result;
-      const parsed = parseCSV(text);
-      if (!parsed.length) {
-        toast('CSV file is empty');
-        return;
-      }
-      const header = parsed[0].map(h => h.trim());
-      let startIdx = 0;
-      let locale = 'locale';
-
-      if (header.length >= 2 && header[0].toLowerCase() === 'en') {
-        locale = header[1] || 'locale';
-        startIdx = 1;
-      } else {
-        // Infer from filename if no standard header
-        const m = file.name.match(/locale-([a-zA-Z0-9_-]+)-glossary/i);
-        if (m) locale = m[1];
-      }
-
-      const newRows = [];
-      let nextId = 1;
-      for (let i = startIdx; i < parsed.length; i++) {
-        const cols = parsed[i];
-        const r = {
-          id: nextId++,
-          en: cols[0] ?? '',
-          tr: cols[1] ?? '',
-          pos: cols[2] ?? '',
-          desc: cols[3] ?? '',
-          colMismatch: cols.length !== 4,
-          isNew: false
-        };
-        r.orig = { en: r.en, tr: r.tr, pos: r.pos, desc: r.desc };
-        newRows.push(r);
-      }
-
-      state = { filename: file.name, locale, rows: newRows, nextId };
-      undoStack = [];
-      redoStack = [];
-      selectedIds.clear();
-      page = 1;
-      resetFilters(false);
-      $('footerInfo').textContent = `Loaded "${file.name}" (${newRows.length} entries, locale: ${locale})`;
-      refreshAll();
-      toast(`Imported ${newRows.length} entries (${locale})`);
+      importCSVText(e.target.result, file.name);
     };
     reader.readAsText(file, 'UTF-8');
   }
@@ -2326,6 +2331,32 @@
   }
 
   loadFromStorage();
+
+  // --- Integration with GlotPress AI Helper extension via postMessage ---
+  window.addEventListener('message', event => {
+    if (!window.opener || event.source !== window.opener) return;
+    const data = event.data;
+    if (!data || data.type !== 'GP_AUDITOR_LOAD_CSV' || typeof data.csv !== 'string') return;
+    const ok = importCSVText(data.csv, data.filename || '', data.locale || '');
+    if (ok) {
+      try {
+        event.source.postMessage({ type: 'GP_AUDITOR_LOADED' }, event.origin === 'null' ? '*' : event.origin);
+      } catch {}
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('source')) {
+          url.searchParams.delete('source');
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      } catch {}
+    }
+  });
+
+  if (window.opener) {
+    try {
+      window.opener.postMessage({ type: 'GP_AUDITOR_READY' }, '*');
+    } catch {}
+  }
 })();
 </script>
 </body>
