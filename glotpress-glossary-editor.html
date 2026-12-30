@@ -787,7 +787,7 @@
     { id: 'multi_space', sev: 'warn', label: 'Double spaces', desc: 'Consecutive spaces or tab characters inside a field.' },
     { id: 'punct_mismatch', sev: 'warn', label: 'Punctuation', desc: 'Trailing punctuation mismatch between en and translation.' },
     { id: 'brackets', sev: 'warn', label: 'Unmatched brackets', desc: 'Unbalanced (), [], or "" in a field.' },
-    { id: 'mixed_script', sev: 'warn', label: 'Mixed scripts', desc: 'Single word mixes Latin and Cyrillic characters (possible homoglyph typo).' },
+    { id: 'mixed_script', sev: 'warn', label: 'Mixed scripts', desc: 'Single word mixes characters from different writing systems (e.g. Latin+Cyrillic, Devanagari+Gujarati).' },
     { id: 'html_md', sev: 'warn', label: 'HTML/Markdown', desc: 'Term or translation contains HTML tags or Markdown formatting.' },
     { id: 'untranslated', sev: 'info', label: 'Untranslated', desc: 'Translation is identical to original (en). Ignores all-caps acronyms and abbreviations.' },
     { id: 'paren_note', sev: 'info', label: 'Note in trans', desc: 'Translation contains parenthetical text (...) that may belong in Description.' },
@@ -933,12 +933,56 @@
     return false;
   }
 
-  function hasMixedScriptWord(s) {
-    const words = s.split(/[\s\-–—.,;:!?()[\]"'’‘ʼ«»„“”/\\]+/);
+  const SCRIPT_CHECKS = [
+    ['Latin', /\p{Script=Latin}/u],
+    ['Cyrillic', /\p{Script=Cyrillic}/u],
+    ['Greek', /\p{Script=Greek}/u],
+    ['Devanagari', /\p{Script=Devanagari}/u],
+    ['Gujarati', /\p{Script=Gujarati}/u],
+    ['Kannada', /\p{Script=Kannada}/u],
+    ['Bengali', /\p{Script=Bengali}/u],
+    ['Gurmukhi', /\p{Script=Gurmukhi}/u],
+    ['Oriya', /\p{Script=Oriya}/u],
+    ['Tamil', /\p{Script=Tamil}/u],
+    ['Telugu', /\p{Script=Telugu}/u],
+    ['Malayalam', /\p{Script=Malayalam}/u],
+    ['Sinhala', /\p{Script=Sinhala}/u],
+    ['Arabic', /\p{Script=Arabic}/u],
+    ['Hebrew', /\p{Script=Hebrew}/u],
+    ['Syriac', /\p{Script=Syriac}/u],
+    ['Thaana', /\p{Script=Thaana}/u],
+    ['Thai', /\p{Script=Thai}/u],
+    ['Lao', /\p{Script=Lao}/u],
+    ['Myanmar', /\p{Script=Myanmar}/u],
+    ['Khmer', /\p{Script=Khmer}/u],
+    ['Tibetan', /\p{Script=Tibetan}/u],
+    ['Armenian', /\p{Script=Armenian}/u],
+    ['Georgian', /\p{Script=Georgian}/u],
+    ['Ethiopic', /\p{Script=Ethiopic}/u],
+    ['Hangul', /\p{Script=Hangul}/u],
+    ['Han', /\p{Script=Han}/u],
+    ['Hiragana', /\p{Script=Hiragana}/u],
+    ['Katakana', /\p{Script=Katakana}/u],
+    ['Bopomofo', /\p{Script=Bopomofo}/u],
+    ['Cherokee', /\p{Script=Cherokee}/u],
+    ['Mongolian', /\p{Script=Mongolian}/u]
+  ];
+  const JAPANESE_SCRIPTS = new Set(['Han', 'Hiragana', 'Katakana']);
+
+  function getMixedScripts(s) {
+    const words = s.split(/[^\p{L}\p{M}\u200C\u200D]+/u);
     for (const w of words) {
-      if (/[A-Za-z]/.test(w) && /[\u0400-\u04FF]/.test(w)) return true;
+      if (w.length < 2) continue;
+      const found = [];
+      for (const [name, re] of SCRIPT_CHECKS) {
+        if (re.test(w)) found.push(name);
+      }
+      if (found.length > 1) {
+        if (found.every(sc => JAPANESE_SCRIPTS.has(sc))) continue;
+        return found;
+      }
     }
-    return false;
+    return null;
   }
 
   function isRowModified(r) {
@@ -1034,7 +1078,7 @@
       }
 
       const fields = [['en', r.en], ['tr', r.tr], ['pos', r.pos], ['desc', r.desc]];
-      let fInv = [], fNbsp = [], fNl = [], fEdge = [], fMulti = [], fBrk = [], fMix = [];
+      let fInv = [], fNbsp = [], fNl = [], fEdge = [], fMulti = [], fBrk = [], fMix = [], fMixScripts = [];
       for (const [fn, val] of fields) {
         if (!val) continue;
         if (RE_INVISIBLE.test(val)) fInv.push(fn);
@@ -1043,7 +1087,10 @@
         if (val !== val.trim()) fEdge.push(fn);
         if (/[ ]{2,}|\t/.test(val)) fMulti.push(fn);
         if (hasUnmatchedBrackets(val)) fBrk.push(fn);
-        if ((fn === 'en' || fn === 'tr') && hasMixedScriptWord(val)) fMix.push(fn);
+        if (fn === 'en' || fn === 'tr') {
+          const mix = getMixedScripts(val);
+          if (mix) { fMix.push(fn); fMixScripts.push(mix.join('+')); }
+        }
       }
       if (fInv.length) pushIssue(issues, 'invisible', fInv[0], `Invisible/control chars in: ${fInv.join(', ')}`);
       if (fNbsp.length) pushIssue(issues, 'nbsp', fNbsp[0], `Non-breaking space in: ${fNbsp.join(', ')}`);
@@ -1051,7 +1098,7 @@
       if (fEdge.length) pushIssue(issues, 'edge_space', fEdge[0], `Leading/trailing space in: ${fEdge.join(', ')}`);
       if (fMulti.length) pushIssue(issues, 'multi_space', fMulti[0], `Multiple spaces/tabs in: ${fMulti.join(', ')}`);
       if (fBrk.length) pushIssue(issues, 'brackets', fBrk[0], `Unmatched brackets/quotes in: ${fBrk.join(', ')}`);
-      if (fMix.length) pushIssue(issues, 'mixed_script', fMix[0], `Mixed Latin+Cyrillic in one word (${fMix.join(', ')})`);
+      if (fMix.length) pushIssue(issues, 'mixed_script', fMix[0], `Mixed scripts (${[...new Set(fMixScripts)].join(', ')}) in one word (${fMix.join(', ')})`);
 
       const sepRe = posKey === 'expression' ? RE_MULTI_SEP_EXPR : RE_MULTI_SEP;
       if (enT && sepRe.test(enT)) {
