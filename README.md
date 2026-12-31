@@ -29,4 +29,4 @@ Rules are grouped by severity and can be toggled individually via the **Rules** 
 
 ## Feedback
 
-Found a bug or want to suggest a new validation check for your locale? Please reach out in the `#polyglots` channel on Make WordPress Slack or send a direct message (DM).
+Found a bug or want to suggest a new validation check for your locale? Please reach out in the `#polyglots` channel on Make WordPress Slack or send a direct message (DM) to `@zhdan`.
