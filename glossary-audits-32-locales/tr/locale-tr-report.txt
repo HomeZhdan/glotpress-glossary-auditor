@@ -1,8 +1,0 @@
-GlotPress Glossary Manual Review Report — tr
-Entries: 522 | Warnings for GTE review: 3
-============================================================
-
-## multi_tr (3)
-  - Line 320: policy -> ilke, politika
-  - Line 345: private -> kişisel, gizli, özel
-  - Line 368: register -> hesap aç, kayıt

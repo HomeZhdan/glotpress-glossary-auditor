@@ -1,6 +1,0 @@
-GlotPress Glossary Manual Review Report — ko
-Entries: 260 | Warnings for GTE review: 1
-============================================================
-
-## empty_tr (1)
-  - Line 61: empty translation (en=Dependencies)

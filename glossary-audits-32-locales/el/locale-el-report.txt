@@ -1,6 +1,0 @@
-GlotPress Glossary Manual Review Report — el
-Entries: 136 | Warnings for GTE review: 1
-============================================================
-
-## multi_tr (1)
-  - Line 96: Review -> Ανασκόπηση, αξιολόγηση

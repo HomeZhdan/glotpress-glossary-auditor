@@ -1,9 +1,0 @@
-GlotPress Glossary Manual Review Report — he
-Entries: 94 | Warnings for GTE review: 2
-============================================================
-
-## punct_mismatch (1)
-  - Line 42: lost your password? (?) -> שחזור סיסמה (none)
-
-## multi_tr (1)
-  - Line 76: tag -> תגית/תגיות
