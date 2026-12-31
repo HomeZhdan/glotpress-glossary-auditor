@@ -777,7 +777,7 @@
     { id: 'col_mismatch', sev: 'err', label: 'CSV columns', desc: 'Imported CSV row did not have exactly 4 columns.' },
     { id: 'nbsp', sev: 'warn', label: 'NBSP char', desc: 'Contains non-breaking space (U+00A0). Allowed in French and typographic contexts (digit groups, units, dashes, single-letter words) in translations/descriptions.' },
     { id: 'multi_en', sev: 'warn', label: 'Multi-term en', desc: 'Original term contains separator (, ; / |) — breaks GlotPress matching.' },
-    { id: 'multi_tr', sev: 'warn', label: 'Multi-term trans', desc: 'Translation contains multiple variants (, ; / |). Consider splitting.' },
+    { id: 'multi_tr', sev: 'warn', label: 'Multi-term trans', desc: 'Translation contains multiple variants (, ; / | ، 、). Consider splitting.' },
     { id: 'edge_space', sev: 'warn', label: 'Edge spaces', desc: 'Leading or trailing whitespace in a field.' },
     { id: 'multi_space', sev: 'warn', label: 'Double spaces', desc: 'Consecutive spaces or tab characters inside a field.' },
     { id: 'punct_mismatch', sev: 'warn', label: 'Punctuation', desc: 'Trailing punctuation mismatch between en and translation.' },
@@ -909,7 +909,7 @@
   const RE_INVISIBLE = /[\u200B\u202A-\u202E\u2060\uFEFF\u00AD\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
   const RE_NBSP = /\u00A0/;
   const RE_NEWLINE = /[\r\n]/;
-  const RE_MULTI_SEP = /[,;/|]/;
+  const RE_MULTI_SEP = /[,;/|،、]/;
   const RE_MULTI_SEP_EXPR = /[;/|]/;
   const RE_HTML_MD = /<\/?[a-z][^>]*>|\*\*[^*]+\*\*|`[^`]+`/i;
 
@@ -965,8 +965,13 @@
   // Scripts written without spaces or with particles attached directly to Latin words (e.g. "APIキー", "API는")
   const SPACELESS_SCRIPTS = new Set(['Han', 'Hiragana', 'Katakana', 'Hangul', 'Bopomofo', 'Thai', 'Lao', 'Khmer', 'Myanmar']);
 
+  const RE_PRINTF_TOKEN = /%%|(?:(?<!\d)|(?=%[sd](?!\p{L})))%(?:(\d+)\$)?([-+0#',]*(?:\d+|\*)?(?:\.(?:\d+|\*))?(?:ll?|hh?|[qLztj])?([aAbcCdDeEfFgGioOpsSuUxX@%]))/gu;
+
   function getMixedScripts(s) {
-    const words = s.split(/[^\p{L}\p{M}\u200C\u200D]+/u);
+    const cleaned = String(s || '')
+      .replace(RE_PRINTF_TOKEN, ' ')
+      .replace(/\{[A-Za-z_][\w.-]*\}|###\w+###/g, ' ');
+    const words = cleaned.split(/[^\p{L}\p{M}\u200C\u200D]+/u);
     for (const w of words) {
       if (w.length < 2) continue;
       const found = [];
@@ -1116,10 +1121,10 @@
   }
 
   function normalizeTrailingPunct(s, isGreek = false) {
-    const m = /[.:;!?。！？：；؟؛։՞;]$/.exec(s);
+    const m = /[.:;!?。！？：；؟؛։՞;।]$/.exec(s);
     if (!m) return '';
     const ch = m[0];
-    if (ch === '.' || ch === '。' || ch === '։') return '.';
+    if (ch === '.' || ch === '。' || ch === '։' || ch === '।') return '.';
     if (ch === '?' || ch === '？' || ch === '؟' || ch === '՞' || ch === ';' || (isGreek && ch === ';')) return '?';
     if (ch === '!' || ch === '！') return '!';
     if (ch === ':' || ch === '：') return ':';
@@ -1377,7 +1382,7 @@
       // Multi-term separators in en/tr (skip HTML entities like &quot; &amp;)
       const sepTest = isExpr ? RE_MULTI_SEP_EXPR : RE_MULTI_SEP;
       if ((col === 'en' || col === 'tr') && sepTest.test(seg)) {
-        const sepRepl = isExpr ? /(&(?:amp|lt|gt|quot);)|([;/|])/g : /(&(?:amp|lt|gt|quot);)|([,;/|])/g;
+        const sepRepl = isExpr ? /(&(?:amp|lt|gt|quot);)|([;/|])/g : /(&(?:amp|lt|gt|quot);)|([,;/|،、])/g;
         s = s.replace(/(^|>)([^<]+)(?=<|$)/g, (_, pre, txt) =>
           pre + txt.replace(sepRepl, (m, ent, sep) =>
             ent ? ent : `<span class="vis-sep" title="Multi-term separator">${sep}</span>`
@@ -1900,7 +1905,7 @@
       refreshAll();
       toast('Cleaned row formatting');
     } else if (act === 'split') {
-      const splitRe = r.pos.trim().toLowerCase() === 'expression' ? /[;/|]/ : /[,;/|]/;
+      const splitRe = r.pos.trim().toLowerCase() === 'expression' ? /[;/|]/ : /[,;/|،、]/;
       const parts = r.tr.split(splitRe).map(s => s.trim()).filter(Boolean);
       if (parts.length < 2) return;
       pushUndo();
