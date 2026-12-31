@@ -1,0 +1,9 @@
+GlotPress Glossary Mechanical Cleanup Diff — fr
+Total entries: 609 -> 607
+Mechanical fixes: 3 ({'edge_space': 1, 'exact_dupe': 2})
+============================================================
+
+Line 262 (item):
+  [tr] (edge_space): 'article ' -> 'article'
+Line 415 (reCaptcha): REMOVED exact duplicate of line 414
+Line 574 (url): REMOVED exact duplicate (kept line 575 with longer description)

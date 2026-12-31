@@ -1,0 +1,10 @@
+GlotPress Glossary Mechanical Cleanup Diff — ko
+Total entries: 261 -> 260
+Mechanical fixes: 4 ({'nbsp': 1, 'edge_space': 1, 'invisible': 1, 'exact_dupe': 1})
+============================================================
+
+Line 14 (aside):
+  [tr] (nbsp, edge_space): '추가 정보\xa0' -> '추가 정보'
+Line 47 (content):
+  [desc] (invisible): '타언어 glossary에서 영어 원문 가져옴. \x08<외래어표기법>을 따름.' -> '타언어 glossary에서 영어 원문 가져옴. <외래어표기법>을 따름.'
+Line 192 (reusable block): REMOVED exact duplicate of line 191

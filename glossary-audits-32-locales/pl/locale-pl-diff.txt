@@ -1,0 +1,9 @@
+GlotPress Glossary Mechanical Cleanup Diff — pl
+Total entries: 194 -> 194
+Mechanical fixes: 2 ({'edge_space': 1, 'nbsp': 1})
+============================================================
+
+Line 57 (documentation on):
+  [tr] (edge_space): 'dokumentacja: ' -> 'dokumentacja:'
+Line 94 (log):
+  [desc] (nbsp): 'log, logs - czyli\xa0„dziennik zdarzeń”, w skrócie dziennik' -> 'log, logs - czyli „dziennik zdarzeń”, w skrócie dziennik'

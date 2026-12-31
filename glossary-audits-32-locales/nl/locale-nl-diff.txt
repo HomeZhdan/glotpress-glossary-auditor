@@ -1,0 +1,7 @@
+GlotPress Glossary Mechanical Cleanup Diff — nl
+Total entries: 441 -> 441
+Mechanical fixes: 1 ({'edge_space': 1})
+============================================================
+
+Line 134 (displays _location_):
+  [tr] (edge_space): 'wordt _op locatie_ getoond. ' -> 'wordt _op locatie_ getoond.'

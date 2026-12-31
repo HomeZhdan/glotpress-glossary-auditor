@@ -1,0 +1,6 @@
+GlotPress Glossary Mechanical Cleanup Diff — ar
+Total entries: 399 -> 398
+Mechanical fixes: 1 ({'exact_dupe': 1})
+============================================================
+
+Line 185 (Left): REMOVED exact duplicate (kept line 187 with longer description)

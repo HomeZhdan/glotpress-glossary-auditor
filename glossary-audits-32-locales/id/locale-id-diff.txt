@@ -1,0 +1,7 @@
+GlotPress Glossary Mechanical Cleanup Diff — id
+Total entries: 1096 -> 1096
+Mechanical fixes: 1 ({'edge_space': 1})
+============================================================
+
+Line 938 (support):
+  [tr] (edge_space): 'mendukung ' -> 'mendukung'

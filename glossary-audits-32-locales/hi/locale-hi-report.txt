@@ -1,0 +1,6 @@
+GlotPress Glossary Manual Review Report — hi
+Entries: 250 | Warnings for GTE review: 1
+============================================================
+
+## multi_tr (1)
+  - Line 114: in order to -> ताकि / के लिए

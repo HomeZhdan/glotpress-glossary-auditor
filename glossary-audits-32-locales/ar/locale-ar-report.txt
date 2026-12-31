@@ -1,0 +1,31 @@
+GlotPress Glossary Manual Review Report — ar
+Entries: 398 | Warnings for GTE review: 22
+============================================================
+
+## multi_tr (12)
+  - Line 14: Article -> مقالة / مقالات
+  - Line 76: Contributors -> مساهمون، مساهمين
+  - Line 117: F j, Y -> j F، Y
+  - Line 147: global -> عام، عمومي
+  - Line 193: M d, g:ia -> j F، g:ia
+  - Line 194: M j, Y -> j F، Y
+  - Line 195: M j, Y @ G:i -> j F، Y @ G:i
+  - Line 196: M j, Y @ H:i -> j F، Y @ H:i
+  - Line 251: popular -> شائعة، شعبية، شهيرة
+  - Line 321: Style -> تنسيق، أسلوب
+  - Line 322: Styles -> تنسيقات، أساليب
+  - Line 335: Template -> قالب / قوالب
+
+## multi_en (5)
+  - Line 117: F j, Y
+  - Line 193: M d, g:ia
+  - Line 194: M j, Y
+  - Line 195: M j, Y @ G:i
+  - Line 196: M j, Y @ H:i
+
+## mixed_script (5)
+  - Line 117 [tr]: j F، Y (word=F،, scripts=Arabic+Latin)
+  - Line 193 [tr]: j F، g:ia (word=F،, scripts=Arabic+Latin)
+  - Line 194 [tr]: j F، Y (word=F،, scripts=Arabic+Latin)
+  - Line 195 [tr]: j F، Y @ G:i (word=F،, scripts=Arabic+Latin)
+  - Line 196 [tr]: j F، Y @ H:i (word=F،, scripts=Arabic+Latin)

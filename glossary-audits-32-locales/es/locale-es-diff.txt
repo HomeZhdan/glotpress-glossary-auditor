@@ -1,0 +1,11 @@
+GlotPress Glossary Mechanical Cleanup Diff — es
+Total entries: 500 -> 500
+Mechanical fixes: 3 ({'edge_space': 2, 'nbsp': 1})
+============================================================
+
+Line 82 (COD):
+  [en] (edge_space): 'COD ' -> 'COD'
+Line 91 (commit):
+  [tr] (edge_space): 'commit ' -> 'commit'
+Line 283 (not allowed):
+  [desc] (nbsp): 'No usar «permiso» sino «permisos»\xa0debido a que no es un «permiso»\xa0que da alguien sino «permisos» asociados a las capacidades de un perfil de usuario. Según el contexto, puede traducirse por «no (está) permitido»' -> 'No usar «permiso» sino «permisos» debido a que no es un «permiso» que da alguien sino «permisos» asociados a las capacidades de un perfil de usuario. Según el contexto, puede traducirse por «no (está) permitido»'

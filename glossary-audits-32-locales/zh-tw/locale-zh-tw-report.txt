@@ -1,0 +1,21 @@
+GlotPress Glossary Manual Review Report — zh-tw
+Entries: 2555 | Warnings for GTE review: 14
+============================================================
+
+## multi_en (11)
+  - Line 538: Costa Rican col&oacute;n
+  - Line 1062: Icelandic kr&oacute;na
+  - Line 1336: Lower Alpha/Latin
+  - Line 1472: Mongolian t&ouml;gr&ouml;g
+  - Line 1539: Nicaraguan c&oacute;rdoba
+  - Line 1731: Polish z&#x142;oty
+  - Line 1922: S&atilde;o Tom&eacute; and Pr&iacute;ncipe dobra
+  - Line 2302: Tongan pa&#x2bb;anga
+  - Line 2415: Upper Alpha/Latin
+  - Line 2455: Venezuelan bol&iacute;var
+  - Line 2470: Vietnamese &#x111;&#x1ed3;ng
+
+## multi_tr (3)
+  - Line 391: ccTLD -> 國家/地區代碼頂層網域
+  - Line 540: Country code top-level-domain -> 國家/地區代碼頂層網域
+  - Line 848: forward slash -> 正斜線 (/)

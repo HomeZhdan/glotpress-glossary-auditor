@@ -1,0 +1,11 @@
+GlotPress Glossary Mechanical Cleanup Diff — ja
+Total entries: 278 -> 278
+Mechanical fixes: 3 ({'edge_space': 3})
+============================================================
+
+Line 78 (description):
+  [en] (edge_space): 'description ' -> 'description'
+Line 221 (Sorry,):
+  [tr] (edge_space): ' ' -> ''
+Line 258 (two factor authentication):
+  [en] (edge_space): 'two factor authentication ' -> 'two factor authentication'

@@ -1,0 +1,25 @@
+GlotPress Glossary Manual Review Report — cs
+Entries: 720 | Warnings for GTE review: 18
+============================================================
+
+## multi_tr (17)
+  - Line 7: Add -> Vytvořit/Přidat
+  - Line 114: checkout -> pokladna / Pokladna
+  - Line 300: host -> hostitel / poskytovatel hostingu
+  - Line 324: item -> položka / prvek
+  - Line 350: location -> místo / umístění
+  - Line 382: meta -> meta / metaúdaj
+  - Line 423: opt-in -> souhlas / Souhlasím
+  - Line 424: opt-out -> odhlášení / Odhlásit se
+  - Line 427: order -> řazení / objednávka
+  - Line 452: pin -> špendlík / připínáček
+  - Line 494: rate -> hodnocení / sazba
+  - Line 513: request -> požadavek / žádost
+  - Line 563: setup -> nastavení / Nastavení
+  - Line 595: sorry -> Nepřekládáme, většinou ignorujeme
+  - Line 611: submission -> odeslání / odeslaný záznam
+  - Line 635: term -> období / pojem
+  - Line 720: your -> Nepřekládáme, většinou ignorujeme
+
+## punct_mismatch (1)
+  - Line 34: Are you sure (none) -> Opravdu? (?)

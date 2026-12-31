@@ -1,0 +1,15 @@
+GlotPress Glossary Manual Review Report — uk
+Entries: 208 | Warnings for GTE review: 10
+============================================================
+
+## multi_tr (10)
+  - Line 68: feature -> функція, особливість
+  - Line 72: feedback -> зворотній зв’язок, відгук
+  - Line 92: item -> елемент, пункт (меню)
+  - Line 94: layout -> компонування, розміщення
+  - Line 102: log out -> вийти, завершити сесію
+  - Line 148: private -> приватний, особистий
+  - Line 159: screen -> екран, розділ
+  - Line 174: subdomain -> піддомен, домен третього рівня
+  - Line 179: tag -> позначка, тег
+  - Line 203: variation -> варіація, різновид

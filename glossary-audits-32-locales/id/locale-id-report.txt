@@ -1,0 +1,16 @@
+GlotPress Glossary Manual Review Report — id
+Entries: 1096 | Warnings for GTE review: 9
+============================================================
+
+## multi_tr (6)
+  - Line 111: backup -> cadangan, pencadangan
+  - Line 429: formatting -> pengaturan format/pemformatan
+  - Line 558: M j, Y -> j M, Y
+  - Line 610: n/a -> n/a
+  - Line 949: tab -> tabulasi/jendela
+  - Line 1043: URL-friendly -> ramah URL, URL-friendly
+
+## multi_en (3)
+  - Line 431: Forward/slash
+  - Line 558: M j, Y
+  - Line 610: n/a

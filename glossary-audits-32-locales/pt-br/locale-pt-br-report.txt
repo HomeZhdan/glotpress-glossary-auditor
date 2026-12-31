@@ -1,0 +1,26 @@
+GlotPress Glossary Manual Review Report — pt-br
+Entries: 651 | Warnings for GTE review: 17
+============================================================
+
+## multi_tr (7)
+  - Line 79: BOGO -> "compre um, ganhe outro"
+  - Line 82: Bonaire, Saint Eustatius and Saba -> Bonaire, Santo Eustáquio e Saba
+  - Line 209: Dominican Republic -> Dominicana, República
+  - Line 432: offset -> compensação/compensar
+  - Line 434: on/off -> ativado/desativado
+  - Line 545: Seychelles -> Seicheles; Seychelles
+  - Line 567: Solomon Islands -> Salomão, Ilhas
+
+## multi_en (7)
+  - Line 82: Bonaire, Saint Eustatius and Saba
+  - Line 102: Burma; Myanmar
+  - Line 284: Gambia, The
+  - Line 331: Ivory Coast; Côte d’Ivoire
+  - Line 434: on/off
+  - Line 655: Venezuelan bol&iacute;var
+  - Line 680: you can just/only
+
+## empty_tr (3)
+  - Line 461: empty translation (en=please)
+  - Line 569: empty translation (en=sorry)
+  - Line 604: empty translation (en=thank you)

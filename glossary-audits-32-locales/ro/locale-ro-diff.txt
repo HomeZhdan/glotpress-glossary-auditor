@@ -1,0 +1,7 @@
+GlotPress Glossary Mechanical Cleanup Diff — ro
+Total entries: 235 -> 235
+Mechanical fixes: 1 ({'edge_space': 1})
+============================================================
+
+Line 223 (URL):
+  [tr] (edge_space): 'URL ' -> 'URL'

@@ -1,0 +1,7 @@
+GlotPress Glossary Mechanical Cleanup Diff — sv
+Total entries: 584 -> 584
+Mechanical fixes: 1 ({'edge_space': 1})
+============================================================
+
+Line 301 (logout):
+  [tr] (edge_space): 'logga ut ' -> 'logga ut'

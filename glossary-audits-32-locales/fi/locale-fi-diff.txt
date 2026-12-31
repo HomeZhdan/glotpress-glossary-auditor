@@ -1,0 +1,54 @@
+GlotPress Glossary Mechanical Cleanup Diff — fi
+Total entries: 463 -> 456
+Mechanical fixes: 29 ({'multi_space': 1, 'edge_space': 1, 'nbsp': 20, 'exact_dupe': 7})
+============================================================
+
+Line 36 (badge):
+  [tr] (multi_space, edge_space): '\ttunnusmerkki' -> 'tunnusmerkki'
+Line 42 (blurb):
+  [desc] (nbsp): 'Blurb Content => Mainosteksti+kuva, sisältö; To make your blurb a link, input your destination URL\xa0=> Kirjoita linkin kohteen verkko-osoite/URL, kun haluat tehdä Mainosteksti+kuvasta linkin' -> 'Blurb Content => Mainosteksti+kuva, sisältö; To make your blurb a link, input your destination URL => Kirjoita linkin kohteen verkko-osoite/URL, kun haluat tehdä Mainosteksti+kuvasta linkin'
+Line 97 (crop):
+  [desc] (nbsp): 'Crop Header Image => Rajaa otsakekuvaa; Crop Selection\xa0=> Rajaa valittu alue' -> 'Crop Header Image => Rajaa otsakekuvaa; Crop Selection => Rajaa valittu alue'
+Line 107 (dashboard):
+  [desc] (nbsp): 'Visit Dashboard => Näytä ohjauspaneeli; Return to the WordPress Dashboard =>\xa0Palaa WordPress hallintapaneeliin; Welcome to your WordPress Dashboard => Tervetuloa WordPressin ohjausnäkymään' -> 'Visit Dashboard => Näytä ohjauspaneeli; Return to the WordPress Dashboard => Palaa WordPress hallintapaneeliin; Welcome to your WordPress Dashboard => Tervetuloa WordPressin ohjausnäkymään'
+Line 126 (documentation):
+  [desc] (nbsp): 'The Documentation menu => Dokumentaatio-valikko; Documentation | Hooks and Filters => Ohjeet | Koukut ja Suotimet; View Z Documentation\xa0=> Tarkastele Z seloste asiakirjoja; …official documentation => …virallinen asiakirja' -> 'The Documentation menu => Dokumentaatio-valikko; Documentation | Hooks and Filters => Ohjeet | Koukut ja Suotimet; View Z Documentation => Tarkastele Z seloste asiakirjoja; …official documentation => …virallinen asiakirja'
+Line 151 (FAQ):
+  [desc] (nbsp): '(Frequently Asked Questions) usein kysytyt kysymykset\xa0' -> '(Frequently Asked Questions) usein kysytyt kysymykset '
+Line 194 (hover):
+  [desc] (nbsp): 'Items displayed on hover\xa0=> Tulevat näkyviin, kun viet hiiren linkkien päälle; Hover Overlay Color => Vaihtuva väri kohdistettaessa; Only Show Icon on Hover => Näytä kuvake vain osoitettaessa' -> 'Items displayed on hover => Tulevat näkyviin, kun viet hiiren linkkien päälle; Hover Overlay Color => Vaihtuva väri kohdistettaessa; Only Show Icon on Hover => Näytä kuvake vain osoitettaessa'
+Line 210 (integration):
+  [desc] (nbsp): 'Integration Settings => Palveluliitosten asetukset; It features a deep integration with our market leading\xa0=> Sen ominaisuuksiin kuuluu mm. täydellinen yhteensopivuus markkinajohtaja' -> 'Integration Settings => Palveluliitosten asetukset; It features a deep integration with our market leading => Sen ominaisuuksiin kuuluu mm. täydellinen yhteensopivuus markkinajohtaja'
+Line 219 (latest):
+  [desc] (nbsp): 'Latest news from the official WordPress project => WordPress-projektiin liittyvät uusimmat uutiset; Your latest changes => Tuoreimmat muutokset; Latest version of WordPress\xa0=> uusin WordPressin versio; Shows your latest posts => Näyttää viimeisimmät artikkelisi' -> 'Latest news from the official WordPress project => WordPress-projektiin liittyvät uusimmat uutiset; Your latest changes => Tuoreimmat muutokset; Latest version of WordPress => uusin WordPressin versio; Shows your latest posts => Näyttää viimeisimmät artikkelisi'
+Line 257 (n/a):
+  [desc] (nbsp): '(Not Available, Not Applicable\xa0…); N/A => Ei saatavilla/-tietoa' -> '(Not Available, Not Applicable …); N/A => Ei saatavilla/-tietoa'
+Line 261 (nonce):
+  [desc] (nbsp): 'The nonce security check didn’t pass\xa0=> Kertakäyttöavaimen vahvistus epäonnistui' -> 'The nonce security check didn’t pass => Kertakäyttöavaimen vahvistus epäonnistui'
+Line 301 (premium):
+  [tr] (nbsp): 'korkealuokkainen;\xa0erinomainen; maksullinen' -> 'korkealuokkainen; erinomainen; maksullinen'
+Line 348 (role):
+  [desc] (nbsp): 'Role Editor => Roolien muokkaus; Overview of the different user roles\xa0=> Yleiskatsaus eri käyttäjärooleihin' -> 'Role Editor => Roolien muokkaus; Overview of the different user roles => Yleiskatsaus eri käyttäjärooleihin'
+Line 373 (sign-up):
+  [desc] (nbsp): 'To use the Y sign-up form\xa0=> Kun haluat käyttää Y liittymislomaketta; Hide form after a successful sign-up? => Piilota lomake onnistuneen tilaamisen jälkeen?' -> 'To use the Y sign-up form => Kun haluat käyttää Y liittymislomaketta; Hide form after a successful sign-up? => Piilota lomake onnistuneen tilaamisen jälkeen?'
+Line 376 (site editor):
+  [desc] (nbsp): 'Lisää ja muokkaa paikallisen WordPress sivuston (”Rosetta-sivusto”) sisältöä. Kaksoisrooli: samalla pääkääntäjä (GTE).\xa0' -> 'Lisää ja muokkaa paikallisen WordPress sivuston (”Rosetta-sivusto”) sisältöä. Kaksoisrooli: samalla pääkääntäjä (GTE). '
+Line 393 (status):
+  [desc] (nbsp): 'Edit status => Muokkaa tilaa; Understanding the Status Report => Järjestelmän tila -raportin ymmärtäminen\xa0' -> 'Edit status => Muokkaa tilaa; Understanding the Status Report => Järjestelmän tila -raportin ymmärtäminen '
+Line 416 (template):
+  [tr] (nbsp): 'sivupohja, malline, pohja,\xa0malli' -> 'sivupohja, malline, pohja, malli'
+Line 443 (upgrade):
+  [desc] (nbsp): 'Read through our upgrade guide\xa0=> Tutustu päivitys oppaaseen' -> 'Read through our upgrade guide => Tutustu päivitys oppaaseen'
+Line 449 (valid):
+  [desc] (nbsp): 'Enter a valid account username\xa0=> Kirjoita kelvollinen tilin käyttäjätunnus' -> 'Enter a valid account username => Kirjoita kelvollinen tilin käyttäjätunnus'
+Line 451 (value):
+  [desc] (nbsp): 'Provide a custom field value\xa0=> Anna lisäkentälle arvo' -> 'Provide a custom field value => Anna lisäkentälle arvo'
+Line 453 (variable product):
+  [desc] (nbsp): 'If this is a variable product… => Jos tähän tuotteeseen on liitetty muunnelmia…\xa0' -> 'If this is a variable product… => Jos tähän tuotteeseen on liitetty muunnelmia… '
+Line 103 (customize): REMOVED exact duplicate of line 102
+Line 104 (Customizer): REMOVED exact duplicate (kept line 105 with longer description)
+Line 120 (developer reference): REMOVED exact duplicate of line 119
+Line 125 (distraction-free writing mode): REMOVED exact duplicate of line 124
+Line 296 (post): REMOVED exact duplicate of line 294
+Line 312 (publish): REMOVED exact duplicate of line 311
+Line 458 (Visual editor): REMOVED exact duplicate of line 457

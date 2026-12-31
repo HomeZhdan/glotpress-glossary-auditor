@@ -1,0 +1,15 @@
+GlotPress Glossary Mechanical Cleanup Diff — it
+Total entries: 520 -> 520
+Mechanical fixes: 5 ({'edge_space': 5})
+============================================================
+
+Line 50 (blacklist):
+  [tr] (edge_space): 'blacklist ' -> 'blacklist'
+Line 217 (global styles):
+  [tr] (edge_space): 'stili globali ' -> 'stili globali'
+Line 369 (radio button):
+  [tr] (edge_space): 'radio button ' -> 'radio button'
+Line 388 (responsive):
+  [tr] (edge_space): 'responsive ' -> 'responsive'
+Line 442 (stylesheet):
+  [tr] (edge_space): 'foglio di stile ' -> 'foglio di stile'
