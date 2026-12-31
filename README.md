@@ -27,6 +27,6 @@ Rules are grouped by severity and can be toggled individually via the **Rules** 
 * **Search, Filter & Replace:** Filter by severity, specific issue, POS, or description. Supports case-sensitive, RegEx, exact, and inverted search, plus Find & Replace (`Ctrl+H`) with live preview.
 * **Export Options:** Download all rows (UTF-8), filtered rows only, UTF-8 with BOM (for Excel), copy CSV to clipboard, or export a plain-text Audit Report (`.txt`).
 
-## Feedback & Contributions
+## Feedback
 
-Found a bug or want to suggest a new validation check for your locale? Please open an issue or submit a pull request.
+Found a bug or want to suggest a new validation check for your locale? Please reach out in the `#polyglots` channel on Make WordPress Slack or send a direct message (DM).
