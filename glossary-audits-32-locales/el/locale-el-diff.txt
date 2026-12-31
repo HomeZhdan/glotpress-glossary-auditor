@@ -1,0 +1,7 @@
+GlotPress Glossary Mechanical Cleanup Diff — el
+Total entries: 136 -> 136
+Mechanical fixes: 1 ({'edge_space': 1})
+============================================================
+
+Line 35 (Directory):
+  [en] (edge_space): 'Directory ' -> 'Directory'

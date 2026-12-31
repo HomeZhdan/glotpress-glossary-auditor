@@ -1,0 +1,24 @@
+GlotPress Glossary Mechanical Cleanup Diff — pt
+Total entries: 331 -> 330
+Mechanical fixes: 10 ({'edge_space': 4, 'newline': 5, 'exact_dupe': 1})
+============================================================
+
+Line 9 (appearance):
+  [desc] (edge_space): 'Contexto: Apresentação no menu da administração ' -> 'Contexto: Apresentação no menu da administração'
+Line 101 (excerpt):
+  [desc] (newline): 'Texto opcional associado ao artigo/conteúdo.\r\nhttps://wordpress.org/support/article/excerpt/' -> 'Texto opcional associado ao artigo/conteúdo. https://wordpress.org/support/article/excerpt/'
+Line 113 (font):
+  [desc] (newline): 'font family: família tipográfica;\nfont size: tamanho de letra;\nfont style: estilo de letra;\nfont weight: peso de letra;\nfont type: tipo de letra;\nfont appearance: estilo de letra' -> 'font family: família tipográfica; font size: tamanho de letra; font style: estilo de letra; font weight: peso de letra; font type: tipo de letra; font appearance: estilo de letra'
+Line 151 (Light):
+  [desc] (edge_space): 'Não se traduz até haver um termo consolidado. Contexto: peso de letra. Light = espessura 300 (escala 100-900); Extra Light = espessura 200 ' -> 'Não se traduz até haver um termo consolidado. Contexto: peso de letra. Light = espessura 300 (escala 100-900); Extra Light = espessura 200'
+Line 171 (Mine):
+  [desc] (newline): 'Contexto: tipos de artigo genéricos\nMine <span class="count">(%s)</span>\n\nUsa-se "Meu" no singular, referindo-se a tudo "o que é Meu", sem associar ao género do tipo de artigo (meus/minhas).' -> 'Contexto: tipos de artigo genéricos Mine <span class="count">(%s)</span> Usa-se "Meu" no singular, referindo-se a tudo "o que é Meu", sem associar ao género do tipo de artigo (meus/minhas).'
+Line 180 (Note):
+  [desc] (newline): 'Contexto: chamada de atenção\nPor exemplo: "Note: " ou "Please note: "' -> 'Contexto: chamada de atenção Por exemplo: "Note: " ou "Please note: "'
+Line 185 (Oops):
+  [tr] (edge_space): 'Ups ' -> 'Ups'
+Line 202 (Please note):
+  [desc] (newline): 'Contexto: chamada de atenção\r\nPor exemplo: "Note: " ou "Please note: "' -> 'Contexto: chamada de atenção Por exemplo: "Note: " ou "Please note: "'
+Line 267 (so you cannot):
+  [tr] (edge_space): 'logo, não é possível ' -> 'logo, não é possível'
+Line 325 (write): REMOVED exact duplicate of line 324

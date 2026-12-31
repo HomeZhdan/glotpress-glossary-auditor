@@ -1,0 +1,47 @@
+GlotPress Glossary Mechanical Cleanup Diff — fr
+Total entries: 609 -> 607
+Mechanical fixes: 24 ({'newline': 16, 'multi_space': 1, 'edge_space': 5, 'exact_dupe': 2})
+============================================================
+
+Line 22 (Analytics):
+  [desc] (newline, multi_space): "ou «\xa0Mesures d'audience\xa0». \n«\xa0Outil de statistiques\xa0» / «\xa0Outil de mesure d’audience\xa0» s‘il s'agit de l‘outil/service." -> "ou «\xa0Mesures d'audience\xa0». «\xa0Outil de statistiques\xa0» / «\xa0Outil de mesure d’audience\xa0» s‘il s'agit de l‘outil/service."
+Line 75 (change):
+  [desc] (newline): 'Verbe «\xa0to change\xa0»\n[np]' -> 'Verbe «\xa0to change\xa0» [np]'
+Line 83 (chat):
+  [desc] (newline): 'ou discussion instantanée.\n[np]' -> 'ou discussion instantanée. [np]'
+Line 84 (chatbot):
+  [desc] (newline): 'Terme technique\r\nPeut être remplacé par robot conversationnel si l’interface le permet' -> 'Terme technique Peut être remplacé par robot conversationnel si l’interface le permet'
+Line 127 (customer):
+  [desc] (edge_space): " ou client·e si manque de place dans l'interface, éventuellement clientèle pour généraliser dans une phrase" -> "ou client·e si manque de place dans l'interface, éventuellement clientèle pour généraliser dans une phrase"
+Line 133 (data controller):
+  [desc] (newline): 'Dans le contexte du RGPD (GDPR).\nNote : le terme «\xa0processor\xa0» est quant à lui traduit par «\xa0sous-traitant\xa0».' -> 'Dans le contexte du RGPD (GDPR). Note : le terme «\xa0processor\xa0» est quant à lui traduit par «\xa0sous-traitant\xa0».'
+Line 169 (editor):
+  [desc] (newline): 'User role group.\nLes termes peuvent être séparés par une barre oblique « / » dans le BO mais doivent être combinés dans les phrases. P. ex. : « l’éditeur ou l’éditrice de publications »' -> 'User role group. Les termes peuvent être séparés par une barre oblique « / » dans le BO mais doivent être combinés dans les phrases. P. ex. : « l’éditeur ou l’éditrice de publications »'
+Line 170 (editors):
+  [desc] (newline): 'User role group.\nLes termes peuvent être séparés par une barre oblique « / » dans le BO mais doivent être combinés dans les phrases. P. ex. : « les éditeurs ou les éditrices de publications »' -> 'User role group. Les termes peuvent être séparés par une barre oblique « / » dans le BO mais doivent être combinés dans les phrases. P. ex. : « les éditeurs ou les éditrices de publications »'
+Line 251 (Icon):
+  [desc] (edge_space): 'Nom féminin ' -> 'Nom féminin'
+Line 262 (item):
+  [tr] (edge_space): 'article ' -> 'article'
+Line 277 (lead):
+  [desc] (newline): "Lorsque utilisé dans le commerce en ligne.\nS‘il s'agit du sens lié au «\xa0leadership\xa0», on utilise dirigeant/diriger." -> "Lorsque utilisé dans le commerce en ligne. S‘il s'agit du sens lié au «\xa0leadership\xa0», on utilise dirigeant/diriger."
+Line 285 (Location):
+  [desc] (newline): 'Emplacement d’un élément (interface)\n[np]' -> 'Emplacement d’un élément (interface) [np]'
+Line 286 (Location):
+  [desc] (newline): 'Localisation géographique (lieu)\n[np]' -> 'Localisation géographique (lieu) [np]'
+Line 329 (No):
+  [desc] (newline): 'P. ex. No %s found = Aucun %s trouvé\n[np]' -> 'P. ex. No %s found = Aucun %s trouvé [np]'
+Line 338 (off):
+  [desc] (newline): 'désactiver (pour les boutons d’action, type on/off)\néventuellement il est possible d’accorder en genre et en nombre selon le contexte' -> 'désactiver (pour les boutons d’action, type on/off) éventuellement il est possible d’accorder en genre et en nombre selon le contexte'
+Line 348 (order):
+  [desc] (newline, edge_space): 'commander : dans le cas d’un e-commerce\n' -> 'commander : dans le cas d’un e-commerce'
+Line 369 (permissions):
+  [desc] (newline): 'Droits d’accès, droits en écriture / de modification / de suppression\n[np]' -> 'Droits d’accès, droits en écriture / de modification / de suppression [np]'
+Line 377 (plan):
+  [desc] (newline): 'Marketing\n[np]\nDans le contexte de learn.wordpress : plan' -> 'Marketing [np] Dans le contexte de learn.wordpress : plan'
+Line 506 (store):
+  [desc] (edge_space): 'e-commerce ' -> 'e-commerce'
+Line 522 (support):
+  [desc] (newline): 'P. ex. : votre site prend en charge PHP 8.0\n[np]' -> 'P. ex. : votre site prend en charge PHP 8.0 [np]'
+Line 415 (reCaptcha): REMOVED exact duplicate of line 414
+Line 574 (url): REMOVED exact duplicate (kept line 575 with longer description)

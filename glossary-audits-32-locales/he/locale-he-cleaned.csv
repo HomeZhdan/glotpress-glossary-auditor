@@ -1,0 +1,95 @@
+en,he,pos,description
+admin bar,סרגל ניהול,noun,לא בר ניהול
+akismet,אקיזמט,noun,
+archive,ארכיון,noun,
+array,מערך,noun,
+author,מחבר,noun,
+avatar,צלמית משתמש,noun,לא אווטר
+bbpress,ביביפרס,noun,
+block,בלוק,noun,
+block patterns,מקבצי בלוקים,noun,
+blog,אתר,noun,לא בלוג
+browser,דפדפן,noun,
+BuddyPress,באדיפרס,noun,
+bug,תקלה,noun,לא באג
+bulk action,עריכה קבוצתית,noun,
+comment,תגובה,noun,
+comment,להגיב,verb,
+crop,חיתוך,verb,
+dashboard,לוח בקרה,noun,
+default,ברירת מחדל,noun,
+default theme,תבנית ברירת מחדל,expression,
+deprecated,הוצא משימוש,adjective,
+deprecated,הוצא משימוש,noun,
+design system,מערכת עיצוב,noun,
+developer,מפתח,noun,
+documentation,תיעוד,noun,
+draft,טיוטה,noun,
+email,אימייל,noun,"לא דואל או דוא""ל"
+embed,הטמעה,noun,
+error,שגיאה,noun,לא תקלה או בעיה
+excerpt,תקציר,noun,
+fatal error,שגיאה חמורה,noun,לא שגיאה פטאלית
+favicon,סמל אתר,noun,
+featured image,תמונה ראשית,noun,
+formatting shortcuts,קיצורי עיצוב,noun,
+GlotPress,גלוטפרס,noun,
+gradient,מעבר צבע,noun,
+help tab,לשונית עזרה,noun,לא תווית עזרה או כפתור עזרה
+hook,הוק,noun,לא וו
+howdy,שלום,expression,לא אהלן
+icon,סמל,noun,לא אייקון או לוגו או צלמית או סמליל
+lost your password?,שחזור סיסמה,expression,לא שכחת את הסיסמה שלך
+multisite,רשת אתרים,noun,לא מולטיסייט או מולטי-יוזר
+pagination,דפדוף,noun,
+permalink,מבנה קישור,noun,לא קישורים קבועים
+plugin,תוסף,noun,
+post,פוסט,noun,לא רשומה או פרסום
+post,לפרסם,verb,
+post format,סוג תוכן,noun,לא פורמט
+post status,מצב עריכה,noun,לא סטטוס
+post type,סוג תוכן,noun,לא סוג פוסט
+post types,סוגי תוכן,noun,לא סוגי פוסטים
+preset,מוגדר מראש,noun,
+press this,פרסם את זה,noun,
+preview,תצוגה מקדימה,verb,
+profile,פרופיל,noun,
+query,שאילתא,noun,
+quickpress,פרסום מהיר,noun,לא פוסט מהיר
+recovery mode,מצב התאוששות,noun,
+register,הרשמה,verb,לא להרשם או להירשם
+revision,גרסה,noun,
+role,תפקיד,noun,
+short code,שורטקוד,noun,לא פקודת מקרו או קוד קצר
+shortcode,שורטקוד,noun,לא פקודת מקרו או קוד קצר
+sidebar,סרגל צדדי,noun,לא סיידבר או תפריט צדדי או סרגל צידי
+site,אתר,noun,לא בלוג
+slug,מזהה כתובת,noun,לא סלאג או מזהה URL
+spam,ספאם,noun,
+stick,להדביק,verb,
+sticky,דביק,adjective,
+sticky post,פוסט דביק,noun,
+sub-directory,תת-ספרייה,noun,לא ספריית משנה
+sub-domain,תת-דומיין,noun,לא סאב-דומיין
+subdirectory,תת-ספרייה,noun,לא ספריית משנה
+subdomain,תת-דומיין,noun,לא סאב-דומיין
+tag,תגית/תגיות,noun,לא תג/תגים או מילת מפתח
+taxonomy,טקסונומיה,noun,
+template,תבנית,noun,לא ערכת עיצוב או ערכת נושא
+template hierarchy,היררכית תבנית,noun,
+template parts,חלקי תבנית,noun,
+term,מונח,noun,
+theme,תבנית,noun,לא ערכת עיצוב או ערכת נושא
+toolbar,סרגל כלים,noun,לא בר ניהול
+trackback,טראקבאק,noun,
+trash,פח,noun,לא סל מחזור או פח מחזור או פח אשפה
+upgrade,שדרוג,noun,
+upgrade,לשדרג,verb,
+user,משתמש,noun,
+username,שם משתמש,noun,
+variation,וריאציה,noun,
+verification code,קוד אימות,noun,
+video,וידאו,noun,
+view,להציג,verb,
+widget,וידג'ט,noun,
+wordpress,וורדפרס,noun,

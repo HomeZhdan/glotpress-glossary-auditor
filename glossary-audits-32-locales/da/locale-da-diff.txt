@@ -1,0 +1,23 @@
+GlotPress Glossary Mechanical Cleanup Diff — da
+Total entries: 218 -> 218
+Mechanical fixes: 10 ({'newline': 3, 'edge_space': 5, 'multi_space': 2})
+============================================================
+
+Line 24 (bulk):
+  [desc] (newline): 'Betegnelse for at udføre en handling på flere udvalgte elementer. Fx masse-sletning, masse-redigering\nKan evt. også omskrives med brug af flere. Fx slette flere, redigere flere.' -> 'Betegnelse for at udføre en handling på flere udvalgte elementer. Fx masse-sletning, masse-redigering Kan evt. også omskrives med brug af flere. Fx slette flere, redigere flere.'
+Line 31 (Committer):
+  [desc] (newline): 'Tillidsfuld person, som betroes "ud over det vanlige", og derfor er betroet.\r\nMuligheder: Betroet, betroede, betroes, betroet.' -> 'Tillidsfuld person, som betroes "ud over det vanlige", og derfor er betroet. Muligheder: Betroet, betroede, betroes, betroet.'
+Line 34 (condition operator):
+  [desc] (edge_space): 'Programmeringskoncept. ' -> 'Programmeringskoncept.'
+Line 67 (fediverse):
+  [desc] (newline, multi_space): "fediverse, fediverset. \r\nEn 'korrekt oversættelse' ville være med ø, men fællesskabet bruger allerede flittigt udgaven med e." -> "fediverse, fediverset. En 'korrekt oversættelse' ville være med ø, men fællesskabet bruger allerede flittigt udgaven med e."
+Line 89 (invalid):
+  [desc] (edge_space): 'Bruges primært om data, der ikke er af den rigtige type. ' -> 'Bruges primært om data, der ikke er af den rigtige type.'
+Line 110 (minify):
+  [desc] (edge_space): 'En reduktion af oprindelig størrelse ved at fjerne overflødigt, indkogning. ' -> 'En reduktion af oprindelig størrelse ved at fjerne overflødigt, indkogning.'
+Line 133 (plugin):
+  [desc] (edge_space): 'Vi har ikke fundet et bedre ord, så indtil videre bruger vi det engelske over hele linjen. Flertal "plugins". I bestemt form ("the plugin") frit valg mellem "pluginet" eller "plugin\'et". ' -> 'Vi har ikke fundet et bedre ord, så indtil videre bruger vi det engelske over hele linjen. Flertal "plugins". I bestemt form ("the plugin") frit valg mellem "pluginet" eller "plugin\'et".'
+Line 146 (query):
+  [desc] (multi_space): 'Træk af data fra databasen, returnere  et svar.' -> 'Træk af data fra databasen, returnere et svar.'
+Line 170 (serial key):
+  [desc] (edge_space): '"Seriel nøgle" er ikke et begreb på dansk, derfor må det oversættes til det begreb, vi bruger i stedet. ' -> '"Seriel nøgle" er ikke et begreb på dansk, derfor må det oversættes til det begreb, vi bruger i stedet.'

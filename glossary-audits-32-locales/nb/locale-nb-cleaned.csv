@@ -1,0 +1,203 @@
+en,nb,pos,description
+8212,8211,noun,På norsk benyttes normalt kort tankestrek (« divis») – også der det er vanlig med lang tankestrek på engelsk.
+action,handling,noun,
+Activate,Aktiver | Aktivere,verb,Imperativ | Infinitiv
+Add,Legge til | Legg til,verb,infinitiv | imperativ
+add-on,tillegg | tilleggsmodul | tilleggsprogram,noun,
+added,lagt til,verb,fortid
+AI,KI,noun,Kunstig intelligens
+align,justere | juster,verb,infinitiv | imperativ
+arrangement,ordning | rangering,noun,
+array,rekke,noun,
+attachment,vedlegg,noun,
+attribute,attributt | egenskap,noun,
+bar,stripe | rad | linje,noun,
+block,blokk,noun,
+block,blokker,verb,
+blog,nettsted | blogg,noun,
+blog,blogge | skrive innlegg,verb,
+blogger,nettsteder,noun,
+border,kantlinje,noun,
+cart,handlekurv,noun,
+check out,kjøpe,verb,
+checkout,kjøp | utsjekk,noun,
+Chevron,Sjevron,noun,Vinkelsymbol
+collapse,trekke sammen,noun,
+color,farge,noun,
+comment,kommentar,noun,
+comment,kommentere | kommenter,verb,infinitiv | imperativ
+community,fellesskap | samfunn,noun,
+conditipns,vilkår,noun,flertall
+connect,koble til,verb,
+connection,tilkobling,noun,
+consent,samtykke,noun,
+consent,samtykker,verb,
+contain,inneholde,verb,
+contained,inneholdt,adjective,
+container,beholder,noun,
+Copyright,Opphavsrett,noun,
+count,antall,noun,
+count,telle,verb,
+Cover,Omslag,noun,
+create,opprett | lag | skap,verb,imperativ
+custom,tilpasset | egendefinert,adjective,
+customize,tilpasse | tilpass,verb,infinitiv | imperativ
+Customizer,Tilpasser,noun,
+dashboard,kontrollpanel,noun,
+Deactivate,Deaktiver,verb,
+delete,slette | slett,verb,infinitiv | imperativ
+design,utforming | design,noun,Konsekvent innen samme utvidelse/tema
+device,enhet,noun,
+digit,siffer,noun,
+Disable,Slå av,verb,
+disabled,"slått av, avslått, inaktiv",adjective,
+Dismiss,Avfei,verb,imperativ
+document,dokument,noun,
+download,nedlasting,noun,
+download,laste ned | last ned,verb,infinitiv | imperativ
+e-mail,e-post,noun,
+e-mail address,e-postadresse,noun,
+edit,redigere | rediger,verb,infinitiv | imperativ
+editing,redigering,verb,
+editor,redigeringsverktøy,noun,
+email,e-post,noun,
+email address,e-postadresse,noun,
+embed,innbygging,noun,
+embed,bygge inn | bygg inn,verb,infinitiv | imperativ
+Enable,Slå på,verb,
+enabled,"slått på, påslått, aktiv",adjective,
+endpoint,endepunkt,noun,
+entry,innlegg | bidrag | oppføring,noun,
+event,arrangement | hendelse,noun,
+expand,utvide,verb,
+extend,utvid | forbedre,verb,imperativ
+feature,funksjon | egenskap,noun,
+featured,fremhevet,adjective,
+field,felt,noun,
+filter,filter,noun,
+filter,filtrere | filtrer,verb,infinitiv | imperativ
+font,skrifttype,noun,
+font family,skriftfamilie,noun,
+footer,sidebunn | bunnfelt | bunnområde,noun,bunnområde kun i betydningen (bunn)widgetområde vær konsekvent innen samme tema
+header,sidetopp | toppfelt | sidehode | toppområde,noun,toppområde kun i betydningen (topp)widgetområde vær konsekvent innen samme tema
+heading,overskrift | tittel,noun,Bruk helst overskrift
+hide,skule | skjul,verb,infinitiv | imperativ
+hook,knagg,noun,
+host,nettvert | webhotell,noun,
+host,betjene,verb,Infinitiv
+hosted,betjent,verb,Preteritum
+Huge,Diger | Enorm,adjective,
+inherit,arve,verb,
+inline,innsatt,adjective,Satt på samme linje/rad i forhold til et annet objekt
+Install,Installer,verb,
+installed,installert | installerte,adjective,entall | flertall
+item,element | punkt,noun,Sjekk kontekst: punkt kun i betydningen liste- eller menypunkt
+layout,oppsett,noun,
+link,lenke,noun,
+link,lenke,verb,
+Manage,Behandle | Administrer | Håndter,verb,Imperativ
+manager,administrator | behandler,noun,
+many,mange,adjective,
+margin,avstand | marg,noun,
+maximal,maksimum,adjective,
+media attachment,medievedlegg,noun,
+media item,medieobjekt,noun,
+minimal,minimum,adjective,
+move,flytte,verb,
+multiple,flere,adjective,
+number,tall,noun,
+number of,antall,noun,
+Offset,Forskyvning,noun,
+offset,forskyve,verb,
+once,én gang,adverb,
+one,én | ett,expression,
+option,alternativ | mulighet | valg | innstilling,noun,
+optional,valgfri | valgfritt,adjective,
+order,ordre | rekkefølge | bestilling,noun,"ordre i WooCommerce, bestilling for kjøp ellers, rekkefølge for lister og spørringer"
+order,ordne,verb,
+order by,sortering,noun,
+order by,ordne etter,verb,
+padding,"utfylling, fyll, polstring",noun,
+page,side,noun,
+paragraph,avsnitt,noun,
+Parent,Forelder,noun,
+parents,foreldre,noun,
+per,pr.,preposition,
+phrase,frase,noun,
+Please try again,Forsøk på nytt.,verb,
+plugin,utvidelse,noun,
+portfolio,portefølje,noun,
+portfolio item,portefølje-element | porteføljeprosjekt | prosjekt,noun,
+post,innlegg,noun,
+post,publisere,verb,
+post type,innholdstype | innleggstype,noun,
+powered,drevet,verb,
+properties,egenskaper,noun,flertall
+proudly,stolt,adverb,
+query,spørring,noun,
+query for,spørre etter,verb,
+rate,vurder,verb,
+redirect,omdirigere,verb,
+refresh,oppfriske,verb,
+render,gengi,verb,
+reorder,endre rekkefølge,verb,
+reply,svar,noun,
+reply,svare,verb,
+repository,repositorium,noun,Bestemt form: repositoriet. Funnet i Det Norske Akedmis ordbok.
+request,be om | spør etter | forespør,verb,imperativ
+request,forespørsel,noun,
+required,påkrevet | obligatorisk | nødvendig,adjective,
+restore,gjenopprette,verb,
+Save,Lagre,verb,infinitiv | imperativ
+screen,skjerm,noun,
+Search,Søk,noun,
+search,søke | søk,verb,infinitiv | imperativ
+select,velge | velg,verb,infinitiv | imperativ
+separator,skille,noun,
+sidebar,sidekolonne | sidestolpe,noun,
+Simple Payments,Enkle betalinger,noun,
+site,nettsted,noun,
+sites,nettsteder,noun,flertall
+slug,identifikator,noun,
+spam,spamme | merk(e) som spam,verb,
+spam,spam,noun,"bruker engelsk ord her, siden det er godt kjent og står i SNL."
+step,trinn,noun,entall
+steps,trinn,noun,flertall
+style,stil,noun,
+style,style,verb,
+styling,styling,noun,
+sub,under-,adjective,
+submit,innsending,noun,
+submit,sende inn | send inn,verb,infinitiv | imperativ
+submitted,innsendt | innsendte,adjective,entall | flertall
+subtitle,undertittel,noun,"Ikke bruke ""underoverskrift"""
+successfully,vellykket,adverb,
+support,støtte | brukerstøtte,noun,
+support,støtte | støtt,verb,infinitiv | imperativ
+tate,tilstand | delstat,noun,
+taxonomy,taksonomi,noun,
+term,term | begrep | betingelse,noun,entall (term i taksonomi)
+terms,betingelser | termer | vilkår | begreper,noun,"flertall (termer i taksonomi, betingelser for 'terms and conditions')"
+testimonial,omtale | anmeldelse,noun,
+theme,tema,noun,
+thumbnail,miniatyrbilde,noun,
+title,tittel | overskrift,noun,
+toggle,veksle,verb,
+tool,verktøy,noun,
+toolbar,verktøyrad | verktøylinje,noun,
+trash,papirkurv,noun,søppel skal ikke brukes her
+trash,flytte til papirkurven | kaste,verb,
+type,skrive | taste,verb,
+update,oppdatering,noun,
+update,oppdatere | oppdater,verb,infinitiv | imperativ
+upgrade,oppgradering,noun,
+upgrade,oppgradere,verb,
+upload,laste opp,verb,
+upload,opplasting,noun,
+view,se,verb,
+widgets,widgeter,noun,
+work,arbeid,noun,
+work,virke | fungere | arbeide,verb,infinitiv
+wrap,pakke inn | pakk inn,verb,infinitiv | imperativ
+wrap,innpakning,noun,
+wrapper,omslag,noun,

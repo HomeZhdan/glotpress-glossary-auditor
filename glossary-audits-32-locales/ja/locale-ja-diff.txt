@@ -1,0 +1,13 @@
+GlotPress Glossary Mechanical Cleanup Diff — ja
+Total entries: 278 -> 278
+Mechanical fixes: 4 ({'newline': 1, 'edge_space': 3})
+============================================================
+
+Line 18 (Are you sure):
+  [desc] (newline): '文頭に「本当に」、文末に「してもよいですか ?」\r\nAre you sure you want to delete the settings? → 本当に設定を削除してもよいですか ?' -> '文頭に「本当に」、文末に「してもよいですか ?」 Are you sure you want to delete the settings? → 本当に設定を削除してもよいですか ?'
+Line 78 (description):
+  [en] (edge_space): 'description ' -> 'description'
+Line 221 (Sorry,):
+  [tr] (edge_space): ' ' -> ''
+Line 258 (two factor authentication):
+  [en] (edge_space): 'two factor authentication ' -> 'two factor authentication'

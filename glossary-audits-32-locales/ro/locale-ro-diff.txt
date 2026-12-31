@@ -1,0 +1,11 @@
+GlotPress Glossary Mechanical Cleanup Diff — ro
+Total entries: 235 -> 235
+Mechanical fixes: 3 ({'edge_space': 2, 'multi_space': 1})
+============================================================
+
+Line 28 (cancel):
+  [desc] (edge_space): 'anulează, anulare ca substantiv ' -> 'anulează, anulare ca substantiv'
+Line 176 (showcase):
+  [desc] (multi_space): 'prezentare;  vitrină sau casetă de expunere/prezentare' -> 'prezentare; vitrină sau casetă de expunere/prezentare'
+Line 223 (URL):
+  [tr] (edge_space): 'URL ' -> 'URL'

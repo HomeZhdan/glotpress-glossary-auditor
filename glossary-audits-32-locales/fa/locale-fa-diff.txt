@@ -1,0 +1,21 @@
+GlotPress Glossary Mechanical Cleanup Diff — fa
+Total entries: 1285 -> 1285
+Mechanical fixes: 8 ({'edge_space': 8})
+============================================================
+
+Line 293 (design):
+  [tr] (edge_space): 'طراحی ' -> 'طراحی'
+Line 415 (filter):
+  [tr] (edge_space): 'صافی ' -> 'صافی'
+Line 469 (grid):
+  [tr] (edge_space): 'شبکه\u200cای ' -> 'شبکه\u200cای'
+Line 489 (hierarchy):
+  [tr] (edge_space): 'سلسله مراتب ' -> 'سلسله مراتب'
+Line 620 (load):
+  [tr] (edge_space): 'بارگذاری ' -> 'بارگذاری'
+Line 818 (please):
+  [tr] (edge_space): 'لطفاً ' -> 'لطفاً'
+Line 1143 (tracks):
+  [tr] (edge_space): 'قطعه\u200cها ' -> 'قطعه\u200cها'
+Line 1146 (trash):
+  [tr] (edge_space): 'زباله\u200cدان ' -> 'زباله\u200cدان'

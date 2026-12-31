@@ -1,0 +1,11 @@
+GlotPress Glossary Mechanical Cleanup Diff — pl
+Total entries: 194 -> 194
+Mechanical fixes: 3 ({'newline': 1, 'edge_space': 1, 'nbsp': 1})
+============================================================
+
+Line 17 (billing):
+  [desc] (newline): 'billing adres - > Adres rozliczeniowy\r\nbilling name -> nazwa rozliczeniowa\r\netc. etc.' -> 'billing adres - > Adres rozliczeniowy billing name -> nazwa rozliczeniowa etc. etc.'
+Line 57 (documentation on):
+  [tr] (edge_space): 'dokumentacja: ' -> 'dokumentacja:'
+Line 94 (log):
+  [desc] (nbsp): 'log, logs - czyli\xa0„dziennik zdarzeń”, w skrócie dziennik' -> 'log, logs - czyli „dziennik zdarzeń”, w skrócie dziennik'

@@ -1,0 +1,195 @@
+en,pl,pos,description
+ability,możliwość,noun,"możliwość lub umiejętność, zależy od kontekstu"
+action,działanie,noun,
+activate,włączać,verb,"raczej unikajmy słowa ""aktywować""; używamy go tylko w kontekście aktywacji konta, w innych przypadkach piszmy ""włączać"""
+activating,włączanie,adverb,
+add a new,utwórz,expression,"""add a new"" - tworzy nowy element, więc ""dodaj nowy"" nie jest dobre"
+add new,utwórz,expression,
+admin bar,pasek administratora,noun,
+affect,mieć wpływ,verb,
+alert,ostrzeżenie,noun,
+alt text,tekst alternatywny,noun,Tekst alternatywny dla obrazka na potrzeby czytników ekranu (atrybut alt). Nie mylić z podpisem (caption) ani opisem (description) (źródło: https://www.gov.pl/web/dostepnosc-cyfrowa/teksty-alternatywne).
+anchor,kotwica,noun,
+appointment,spotkanie,noun,
+asides,notatki na marginesie,noun,
+avatar,awatar,noun,
+await moderation,oczekiwać na moderację,verb,
+billing,rozliczeniowy,noun,billing adres - > Adres rozliczeniowy billing name -> nazwa rozliczeniowa etc. etc.
+block,blok,noun,Podstawowy element edytora blokowego WordPressa (źródło: https://sjp.pwn.pl/sjp/blok;2444520.html).
+block editor,edytor blokowy,expression,"To nie jest edytor bloków, bo edytujemy treść lub witrynę za pomocą bloków. Więc edytor jest stron, wpisów, witryny."
+blog,blog,noun,dopełniacz: blogu
+border,obramowanie,noun,
+Bottom Left,Na dole po lewej,expression,
+Bottom Right,Na dole po prawej,expression,
+breadcrumb,okruszki,noun,ewentualnie ścieżka okruszków
+Bulk Actions,działania zbiorcze,expression,
+cache,pamięć podręczna,noun,(wymowa: kesz)
+capability,uprawnienie,noun,Uprawnienie przypisane do ról użytkowników (np. edit_posts). Unikamy kalk takich jak „zdolność” lub „możliwość” (źródło: https://developer.wordpress.org/plugins/users-roles-capabilities/).
+caption,podpis,noun,
+changelog,rejestr zmian,noun,
+changeset,zestaw zmian,noun,
+checkbox,pole wyboru,noun,Standardowy element formularza umożliwiający zaznaczenie jednej lub wielu opcji (źródło: https://sjp.pwn.pl/szukaj/pole%20wyboru.html).
+chevron,szewron,noun,Więcej https://sjp.pl/szewron
+child theme,motyw potomny,noun,
+compatible,"zgodny [może być też ""kompatybilny""]",adjective,
+connector,łącznik,noun,"Dla opisów z zewnętrznymi usługami, np, z API LLMów."
+content,treść,noun,
+contributing to WordPress,pomoc w rozwoju WordPressa,noun,
+contributor,współtwórca,noun,Rola użytkownika w WordPressie to „Współtwórca”. Unikamy niepoprawnej kalki „kontrybutor” (źródło: https://sjp.pwn.pl/poradnia/haslo/kontrybucja-i-kontrybutor;15320.html).
+cookie,plik ciasteczka,noun,
+core,core,noun,"[chodzi o kod samego WordPressa, a nie o zespół tworzący; dla przykładu core developer - programista, który pisze kod ""core"", czyli po prostu WordPressa]"
+Core Blocks,bloki bazowe,expression,dotyczy określeń na bloki wbudowane w WordPressa (core)
+could not,nie można było,verb,
+credits,autorzy,noun,
+current,"obecny, aktualny, używany",adjective,
+custom,własny,noun,"Zazwyczaj tłumaczymy właśnie jako ""własny"" - no chyba że coś jest rzeczywiście ""niestandardowe"". Ale ""custom post type"" -> ""własny typ treści""."
+customize,dostosuj,verb,
+customizer,konfigurator,noun,"Uwaga, ale „Open customizer” -> „Otwórz dostosowywanie”."
+Dark Mode,tryb ciemny,expression,
+dashboard,kokpit,noun,
+database,baza danych,noun,
+deactivate,wyłącz,verb,
+deactivating,wyłączanie,adverb,
+default,domyślny,adjective,Standardowy termin informatyczny dla wartości lub opcji przyjmowanej automatycznie przez system. Unikamy kalk „standardowy” lub „fabryczny” (źródło: https://sjp.pwn.pl/sjp/domyslny;2453676.html).
+delete,usuwać,verb,
+deprecated,przestarzały,verb,is deprecated - jest przestarzałą praktyką
+directory,katalog,noun,"Zarówno katalog plików na serwerze, jak i oficjalne repozytorium wtyczek i motywów (Plugin Directory) (źródło: https://sjp.pwn.pl/sjp/katalog;2469956.html)."
+documentation on,dokumentacja:,expression,
+draft,szkic,noun,Podstawowy status nieopublikowanego wpisu w WordPressie. Unikamy określeń „brudnopis” i „wersja robocza” (źródło: https://sjp.pwn.pl/sjp/szkic;2526549.html).
+dropdown,lista rozwijana,noun,Rozwijane menu wyboru pojedynczej pozycji (źródło: https://sjp.pwn.pl/szukaj/lista%20rozwijana.html).
+e-mail,email,noun,Bez znaku minusa.
+eagerness,potrzeba,noun,w kontekście przewidywania potrzeb
+editor,redaktor,noun,"Rola użytkownika w WordPressie to wyłącznie „Redaktor”. Słowo „edytor” oznacza program komputerowy lub narzędzie (np. edytor blokowy), a nie osobę (źródło: https://sjp.pwn.pl/poradnia/haslo/redaktor-a-edytor;12093.html)."
+email,email,noun,Bez znaku minusa.
+embed,osadzać,verb,
+enable,włącz,verb,
+enter,wpisz,verb,"Osoby ze spektrum autyzmu po użyciu ""wprowadź"" odbiorą to dosłownie w pierwszym znaczeniu ""wprowadź kogoś gdzieś""."
+excerpt,zajawka,noun,
+feature,funkcja,noun,
+featured image,obrazek wyróżniający,expression,
+featured media,wyróżniający plik medialny,expression,
+feedback,uwagi,noun,
+folder,katalog,noun,
+font,krój pisma,noun,
+Font Face,odmiana kroju pisma,noun,
+font size,wielkość liter,expression,
+footer,stopka,noun,"Dolny obszar witryny lub motywu, odpowiednik nagłówka (header) (źródło: https://sjp.pwn.pl/sjp/stopka;2524419.html)."
+for the resource,dla zasobu,expression,
+front page,strona główna,noun,
+fullscreen,tryb pełnoekranowy,noun,
+header,nagłówek,noun,
+heading,nagłówek,noun,Tekstowy element struktury treści (H1 - H6) oraz blok nagłówka (Heading block) (źródło: https://sjp.pwn.pl/sjp/naglowek;2485558.html).
+high-res,wysoka,adjective,"Proszę używać ""wysoka"" w kontekście ""high-res screen""."
+icon,ikonka,noun,"""Ikona"" - to obraz sakralny powstały w kręgu kultury bizantyńskiej."
+ID,identyfikator,noun,
+image,obrazek,noun,NIE obraz!
+importer,importer,noun,"dop.: importera, bier.: importer; mian. lm.: importery"
+included content,dołączona treść,expression,
+inserter,wybierak,noun,"Wybierak do wstawiania bloków - w treści, w widżetach czy w edycji witryny."
+involved,biorący udział,verb,get involved = weź udział
+layout,układ,noun,
+link,odnośnik,noun,
+load,wczytywać,verb,
+locale,ustawienia regionalne,noun,
+log,dziennik,noun,"log, logs - czyli „dziennik zdarzeń”, w skrócie dziennik"
+log in,logować się,verb,
+log out,wyloguj się,verb,Dopełnienie istniejącego hasła „log in” (logować się) (źródło: https://sjp.pwn.pl/sjp/wylogowac;2539655.html).
+logger,rejestrator,noun,
+maintenance release,wydanie z poprawkami błędów,noun,
+margin,margines,noun,Odstęp zewnętrzny elementu (w przeciwieństwie do padding - dopełnienia wewnętrznego) (źródło: https://sjp.pwn.pl/sjp/margines;2481308.html).
+media library,multimedia,noun,
+menu location,położenie menu,expression,
+missing function,brak funkcji,expression,
+Multisite Network,sieć witryn,expression,
+new tab,nowa karta,expression,
+nonce,kod jednorazowy,noun,
+note,notatka,noun,
+notice,powiadomienie,noun,
+open in a new tab,otwórz w nowej karcie,expression,
+opens in a new tab,otworzy się w nowej karcie,expression,
+overlay,nakładka,noun,"Używamy ""nakładka"" w przypadku elementów modalnych."
+padding,dopełnienie,noun,lub dopełnienie wewnętrzne
+page,strona,noun,
+panel,panel,noun,"jeśli w sensie ""ekran"", to ""ekran"", w przeciwnym razie ""panel"""
+parent,nadrzędny,noun,nie: rodzic
+parent theme,motyw nadrzędny,noun,
+pass as argument,podawać jako argument (funkcji),verb,
+pattern,wzorzec,noun,
+pending review,oczekuje na przegląd,expression,Status wpisu oczekującego na sprawdzenie i publikację przez redaktora. Moderacja (moderation) w WordPressie dotyczy wyłącznie komentarzy (źródło: https://developer.wordpress.org/reference/functions/get_post_status/).
+permalink,bezpośredni odnośnik,noun,
+persistent cache,trwała pamięć podręczna,noun,
+placeholder,tekst zastępczy,noun,Tekst podpowiedzi wyświetlany wewnątrz pustego pola formularza. Unikamy kalki „symbol zastępczy” (źródło: https://www.w3.org/TR/html52/sec-forms.html#the-placeholder-attribute).
+plan,abonament,noun,"Jeżeli „plan” chodzi o wersje płaconej subskrypcji, to użyj słowa „abonament”."
+plugin,wtyczka,noun,
+POS,punkt kasowy,expression,"Uwaga, np. ""POS Terminal"" to terminal kard płatniczych, generalnie hasło POS mocno zależy od kontekstu."
+post,wpis,noun,
+post format,format wpisu,noun,
+post type,typ treści,noun,"stare, nieaktualne tłumaczenie: typ wpisu"
+preview,podgląd,noun,
+preview,podejrzyj,verb,
+protected,zabezpieczony,adjective,
+pullquote,wtrącenie,noun,
+Query block,blok zapytania,expression,
+radio button,przycisk opcji,noun,Element formularza umożliwiający wybór dokładnie jednej opcji z grupy. Błędem jest kalka „przycisk radiowy” (źródło: https://sjp.pwn.pl/szukaj/przycisk%20opcji.html).
+rating,ocena,noun,"klasyfikacja, jeśli np. jakichś treści, które mogą być nieodpowiednie; ocena, jeśli czegoś, czemu np. przyznaje się ileś gwiazdek"
+Read more,Dowiedz się więcej,expression,
+reflect,mieć wpływ,verb,
+release,wydanie,noun,
+remove,usuwać,verb,"kiedy już naprawdę nie da się inaczej, może być i ""kasować"" :)"
+reusable block,blok wielokrotnego użycia,expression,
+revision,wersja,noun,
+screen,ekran,noun,
+secret key,klucz prywatny,noun,
+security,zabezpieczenia,noun,
+security release,wydanie z poprawkami błędów w zabezpieczeniach,noun,
+Select bulk action,Wybierz masowe działanie,expression,
+service provider,dostawca usług,noun,
+shortcode,shortcode,noun,"używamy angielskiej nazwy, nie tłumaczymy na ""krótki kod"", wiele to ""shortcody"""
+sidebar,panel boczny,noun,
+site,witryna,noun,
+Site Editor,Edytor witryny,expression,Narzędzie Full Site Editing do edycji całej witryny i szablonów motywu. Nie mylić z edycją pojedynczej strony (Page) (źródło: https://pl.wordpress.org/pomoz-w-tlumaczeniu/).
+sitemap,mapa witryny,noun,
+slider,pokaz slajdów,noun,
+slug,uproszczona nazwa,noun,"uproszczona nazwa czegoś, np. post slug to uproszczona nazwa wpisu używana w odnośnikach"
+"Sorry, you are not allowed to",Brak uprawnienia do,expression,"W Polsce nie używa się ""sorry"". To typowe dla angielskiego ale nie polskiego, chyba że systemowi jest naprawdę kogoś szkoda…"
+speculation rule,reguła przewidywania,expression,
+State of the Word,Stan Słowa,noun,Nazwa dorocznego wystąpienia Matta
+static,statyczny,adjective,
+sticky,przypięty,noun,
+Style Book,księga stylów,noun,
+stylesheet,arkusz stylów,noun,(nie stylu)
+subclass,podklasa,noun,
+submenu,podmenu,noun,
+successfully,pomyślnie,adverb,"Proszę się zawsze zastanowić, czy nie zrezygnować z tego słowa, bo jeżeli wykonujemy jakieś działanie i zostało ukończone bez błędu (successfully) to wystarczy napisać że to coś się skoczyło. Czyli zamiast „Pomyślnie dodano element!” wystarczy samo „Dodano element!” - ponieważ prawidłowo ukończona akcja nie musi mieć dodatku że jest pomyślna."
+support,pomoc techniczna,noun,
+support,"wspierać, obsługiwać",verb,
+support forum,forum wsparcia,noun,
+synced pattern,zsynchronizowany wzorzec,expression,Oficjalny następca dawnego „bloku wielokrotnego użycia” (reusable block) w edytorze blokowym (źródło: https://wordpress.org/documentation/article/block-patterns/).
+tab,zakładka,noun,
+tagline,slogan,noun,
+template,szablon,noun,"Wzorzec struktury widoku (np. szablon wpisu, szablon archiwum). Nie mylić z motywem (theme) (źródło: https://sjp.pwn.pl/sjp/szablon;2525866.html)."
+template part,fragment szablonu,noun,
+term,termin,noun,
+testimonial,referencja,noun,
+text direction,kierunek pisania,noun,(nie tekstu)
+the resource,zasób,noun,
+theme,motyw,noun,
+thumbnail,miniaturka,noun,
+Top Left,Na górze po lewej,expression,
+Top Right,Na górze po prawej,expression,
+transient,transient,noun,"Zostaje ""transient"", ""transienty"" - nie tworzymy polskich odpowiedników jak ""dane tymczasowe"", czy ""dane krótkotrwałe"""
+trash,kosz,noun,
+trash,przenosić do kosza,verb,
+tutorial,poradnik,noun,
+type,rodzaj,noun,
+unique,unikatowy,adjective,"UWAGA! Nie ""unikalny"", bo to przymiotnik odczasownikowy - od czasownika ""unikać""."
+URL,adres URL,noun,
+video,film,noun,
+view,zobacz,verb,
+visit,przejdź na,verb,"np. przejdź na witrynę [WordPress często zachęca do ""odwiedzenia"" własnej witryny po wprowadzeniu na niej jakichś zmian, ale odwiedziny składa się raczej komuś innemu, dlatego wyjątkowo ""przejdź"", jeśli chodzi o naszą witrynę]"
+vivid,jaskrawy,adjective,
+website,witryna internetowa,noun,
+widget,widżet,noun,
+You are about to,Zamierzasz,expression,
+you do not have permission,brak uprawnień,noun,
+your,twój,pronoun,"Proszę nie kapitalizować zaimków osobowych, więcej: https://sjp.pwn.pl/poradnia/haslo/zaimki-w-zwrotach-do-czytelnika;12352.html"

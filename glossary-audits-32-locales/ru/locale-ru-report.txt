@@ -1,0 +1,7 @@
+GlotPress Glossary Manual Review Report — ru
+Entries: 84 | Warnings for GTE review: 2
+============================================================
+
+## multi_tr (2)
+  - Line 30: directory -> директория, каталог
+  - Line 47: layout -> разметка, макет

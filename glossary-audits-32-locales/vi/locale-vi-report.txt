@@ -1,0 +1,7 @@
+GlotPress Glossary Manual Review Report — vi
+Entries: 267 | Warnings for GTE review: 2
+============================================================
+
+## punct_mismatch (2)
+  - Line 14: An error has occurred (none) -> Có lỗi xảy ra. (.)
+  - Line 240: There are no posts to display (none) -> Chưa có bài nào để hiển thị. (.)

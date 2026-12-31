@@ -1,0 +1,44 @@
+GlotPress Glossary Manual Review Report — sv
+Entries: 584 | Warnings for GTE review: 35
+============================================================
+
+## multi_tr (31)
+  - Line 4: above -> ovan, över
+  - Line 87: cancel -> avbryt, avsluta
+  - Line 91: capability -> behörighet, förmåga
+  - Line 104: child -> barn- / under-
+  - Line 111: column -> kolumn (i tabell), spalt (i layout)
+  - Line 152: deleted -> borttaget, borttagen
+  - Line 158: disabled -> inaktiverat, inaktiverad
+  - Line 336: note -> obs/observera
+  - Line 338: occurred -> uppstod, inträffade
+  - Line 339: offset -> förskjutning, offset
+  - Line 360: parent -> överordnat/överordnad
+  - Line 396: posted -> publicerad, publicerat
+  - Line 417: queue -> invänta [granskning] / kö
+  - Line 420: Reblog -> Rebloggade / Reblogg
+  - Line 428: referrer -> länkande/hänvisande webbplats
+  - Line 450: schedule -> tidsinställa, schemalägga
+  - Line 463: setup wizard -> installationsguide, konfigurationsguide
+  - Line 466: shipping method -> leveranssätt, fraktsätt
+  - Line 468: Showcase -> Galleri/Presentation/Showcase
+  - Line 471: Single Sign On -> Enkel Inloggning, SSO
+  - Line 487: staff -> medarbetare, redationen
+  - Line 503: summary emails -> summeringar via e-post, sammanfattningar via e-post
+  - Line 507: survey -> undersökning, enkät
+  - Line 529: toggle -> slå på/av
+  - Line 533: top posts -> populäraste inläggen / bästa inläggen
+  - Line 537: transcript -> kopia, utskrift
+  - Line 540: trash -> lägga i papperskorgen, kasta
+  - Line 548: uh oh -> aj då, oj
+  - Line 560: validate -> bekräfta, kontrollera, verifiera
+  - Line 577: wrap -> omsluta, innesluta
+  - Line 582: your -> din, ditt
+
+## punct_mismatch (3)
+  - Line 39: at (none) -> kl. (.)
+  - Line 302: M d (none) -> datum! se upp för formatering! (!)
+  - Line 585: \a\t (none) -> \k\l\. (.)
+
+## empty_tr (1)
+  - Line 504: empty translation (en=super-charge)

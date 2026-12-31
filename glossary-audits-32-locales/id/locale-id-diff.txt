@@ -1,0 +1,13 @@
+GlotPress Glossary Mechanical Cleanup Diff — id
+Total entries: 1096 -> 1096
+Mechanical fixes: 5 ({'edge_space': 3, 'newline': 1, 'multi_space': 1})
+============================================================
+
+Line 326 (Document overview):
+  [desc] (edge_space): 'Merujuk pada fitur Block Editor atau Gutenberg https://wptavern.com/gutenberg-14-5-introduces-new-document-overview-panel-improves-block-spacing-controls ' -> 'Merujuk pada fitur Block Editor atau Gutenberg https://wptavern.com/gutenberg-14-5-introduces-new-document-overview-panel-improves-block-spacing-controls'
+Line 623 (non-breaking space):
+  [desc] (edge_space): 'Mengacu pada elemen dalam bahasa pemrograman HTML https://urlwebsite.com/blog/non-breaking-space-nbsp/ https://id.wikipedia.org/wiki/Spasi_penggabung ' -> 'Mengacu pada elemen dalam bahasa pemrograman HTML https://urlwebsite.com/blog/non-breaking-space-nbsp/ https://id.wikipedia.org/wiki/Spasi_penggabung'
+Line 938 (support):
+  [tr] (edge_space): 'mendukung ' -> 'mendukung'
+Line 1041 (URI):
+  [desc] (newline, multi_space): 'Alamat spesifik dari situs web atau file. Contoh: \nhttp://www.example.com/, http://www.example.com/reports/index.html. Lihat referensi: https://wordpress.org/support/article/glossary/#url' -> 'Alamat spesifik dari situs web atau file. Contoh: http://www.example.com/, http://www.example.com/reports/index.html. Lihat referensi: https://wordpress.org/support/article/glossary/#url'

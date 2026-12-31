@@ -1,0 +1,63 @@
+GlotPress Glossary Mechanical Cleanup Diff — pt-br
+Total entries: 685 -> 651
+Mechanical fixes: 46 ({'edge_space': 7, 'newline': 3, 'multi_space': 1, 'invisible': 1, 'exact_dupe': 34})
+============================================================
+
+Line 49 (backup):
+  [desc] (edge_space): ' Masculino' -> 'Masculino'
+Line 146 (clear):
+  [desc] (newline): 'Ou "liberar" conforme o contexto.\n\nVeja mais: https://br.wordpress.org/team/2021/06/19/mudancas-no-glossario/' -> 'Ou "liberar" conforme o contexto. Veja mais: https://br.wordpress.org/team/2021/06/19/mudancas-no-glossario/'
+Line 177 (custom post type):
+  [en] (multi_space): 'custom  post type' -> 'custom post type'
+Line 239 (entry):
+  [desc] (edge_space): ' ou entrada conforme o contexto' -> 'ou entrada conforme o contexto'
+Line 377 (loop):
+  [desc] (edge_space): ' masculino' -> 'masculino'
+Line 435 (online):
+  [desc] (edge_space): 'com hífen, segundo a ABL ' -> 'com hífen, segundo a ABL'
+Line 463 (plugin):
+  [desc] (invisible): 'sem hí\xadfen' -> 'sem hífen'
+Line 488 (registration):
+  [en] (edge_space): 'registration ' -> 'registration'
+Line 550 (sidebar):
+  [desc] (edge_space): ' área de widgets' -> 'área de widgets'
+Line 604 (thank you):
+  [desc] (newline): "Traduzir somente se agradecer é realmente o objetivo da string:\n'Thank you for downloading the plugin' => 'Agradecemos por baixar o plugin'\n'Thank you! We will get in touch' => 'Retornaremos o contato'" -> "Traduzir somente se agradecer é realmente o objetivo da string: 'Thank you for downloading the plugin' => 'Agradecemos por baixar o plugin' 'Thank you! We will get in touch' => 'Retornaremos o contato'"
+Line 633 (underscore):
+  [desc] (newline): 'Seguindo o padrão da documentação do PHP: https://www.php.net/manual/pt_BR/language.variables.basics.php\r\n\r\nPara evitar repetição, também é possível usar "traço baixo".' -> 'Seguindo o padrão da documentação do PHP: https://www.php.net/manual/pt_BR/language.variables.basics.php Para evitar repetição, também é possível usar "traço baixo".'
+Line 686 (Zoom Out):
+  [desc] (edge_space): 'Modo de visualização do editor apresentado na versão 6.7. ' -> 'Modo de visualização do editor apresentado na versão 6.7.'
+Line 7 (add-on): REMOVED exact duplicate of line 6
+Line 10 (addon): REMOVED exact duplicate of line 9
+Line 96 (Bug): REMOVED exact duplicate of line 95
+Line 98 (Bugfix): REMOVED exact duplicate of line 97
+Line 128 (Changelog): REMOVED exact duplicate of line 127
+Line 152 (Coming soon): REMOVED exact duplicate of line 151
+Line 159 (Contact us): REMOVED exact duplicate of line 158
+Line 160 (contact us): REMOVED exact duplicate of line 158
+Line 191 (Delete): REMOVED exact duplicate of line 190
+Line 194 (deleted): REMOVED exact duplicate of line 192
+Line 222 (Ebook): REMOVED exact duplicate of line 221
+Line 227 (elapsed): REMOVED exact duplicate of line 226
+Line 229 (email): REMOVED exact duplicate of line 228
+Line 249 (Excerpt): REMOVED exact duplicate of line 248
+Line 265 (Fix): REMOVED exact duplicate of line 264
+Line 365 (live chat): REMOVED exact duplicate of line 364
+Line 370 (Log in): REMOVED exact duplicate of line 369
+Line 450 (Permalink): REMOVED exact duplicate of line 449
+Line 458 (Playback): REMOVED exact duplicate of line 457
+Line 460 (Player): REMOVED exact duplicate of line 459
+Line 463 (plugin): REMOVED exact duplicate of line 462
+Line 470 (Post type): REMOVED exact duplicate of line 469
+Line 486 (Register): REMOVED exact duplicate of line 485
+Line 488 (registration): REMOVED exact duplicate of line 487
+Line 501 (Reset): REMOVED exact duplicate of line 500
+Line 504 (Responsive): REMOVED exact duplicate of line 503
+Line 510 (role): REMOVED exact duplicate of line 509
+Line 533 (search): REMOVED exact duplicate of line 531
+Line 534 (search): REMOVED exact duplicate of line 532
+Line 566 (Software): REMOVED exact duplicate of line 565
+Line 643 (URL): REMOVED exact duplicate (kept line 644 with longer description)
+Line 647 (User): REMOVED exact duplicate of line 646
+Line 650 (Users): REMOVED exact duplicate of line 649
+Line 667 (welcome): REMOVED exact duplicate of line 666

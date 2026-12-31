@@ -1,0 +1,21 @@
+GlotPress Glossary Manual Review Report — hu
+Entries: 467 | Warnings for GTE review: 14
+============================================================
+
+## multi_en (9)
+  - Line 2: &#197;land Islands
+  - Line 50: Bonaire, Saint Eustatius and Saba
+  - Line 86: Congo, Democratic People's Republic
+  - Line 87: Congo, Republic of
+  - Line 95: Croatia/Hrvatska
+  - Line 97: Cura&Ccedil;ao
+  - Line 258: Moldova, Republic of
+  - Line 344: S&atilde;o Tom&eacute; and Pr&iacute;ncipe
+  - Line 345: Saint Barth&eacute;lemy
+
+## multi_tr (5)
+  - Line 2: &#197;land Islands -> &#197;land-szigetek
+  - Line 50: Bonaire, Saint Eustatius and Saba -> Bonaire, Saint Eustatius és Saba
+  - Line 97: Cura&Ccedil;ao -> Cura&Ccedil;ao
+  - Line 344: S&atilde;o Tom&eacute; and Pr&iacute;ncipe -> S&atilde;o Tom&eacute; és Pr&iacute;ncipe
+  - Line 345: Saint Barth&eacute;lemy -> Saint Barth&eacute;lemy

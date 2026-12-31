@@ -1,0 +1,44 @@
+GlotPress Glossary Mechanical Cleanup Diff — es
+Total entries: 500 -> 500
+Mechanical fixes: 24 ({'newline': 10, 'multi_space': 4, 'edge_space': 9, 'nbsp': 1})
+============================================================
+
+Line 3 (about):
+  [desc] (newline, multi_space): 'Preferimos «Acerca de» antes que «Sobre», pero dependerá del contexto. \n«Acerca del tema Baskerville»\n«Sobre el autor»' -> 'Preferimos «Acerca de» antes que «Sobre», pero dependerá del contexto. «Acerca del tema Baskerville» «Sobre el autor»'
+Line 15 (admin):
+  [desc] (newline, edge_space): '«administrador» cuando se refiere al perfil dentro del sistema.\n«administración» cuando se refiere al área de administración de WordPress.\n' -> '«administrador» cuando se refiere al perfil dentro del sistema. «administración» cuando se refiere al área de administración de WordPress.'
+Line 19 (are you sure):
+  [desc] (edge_space): 'Para hacer la pregunta sin género no usar «¿Estás seguro…?» o «¿Estás segura…?» sino «¿Seguro que…?» adaptable a ambos géneros ' -> 'Para hacer la pregunta sin género no usar «¿Estás seguro…?» o «¿Estás segura…?» sino «¿Seguro que…?» adaptable a ambos géneros'
+Line 35 (badge):
+  [desc] (newline, edge_space): '«Insignia» encaja sobre todo en productos (el cartelito de «en oferta»).\nPara el globo con un contador junto a un elemento del menú, «distintivo» ' -> '«Insignia» encaja sobre todo en productos (el cartelito de «en oferta»). Para el globo con un contador junto a un elemento del menú, «distintivo»'
+Line 49 (branch):
+  [desc] (newline): 'Usar «rama» para las versiones mayores de WordPress.\nUsar «sucursal» en relación a comercio electrónico.' -> 'Usar «rama» para las versiones mayores de WordPress. Usar «sucursal» en relación a comercio electrónico.'
+Line 82 (COD):
+  [en] (edge_space): 'COD ' -> 'COD'
+  [desc] (newline): 'Siglas en inglés de «Charge On Delivery»\nNormalmente, en mayúsculas (COD).' -> 'Siglas en inglés de «Charge On Delivery» Normalmente, en mayúsculas (COD).'
+Line 91 (commit):
+  [tr] (edge_space): 'commit ' -> 'commit'
+Line 138 (e-learning):
+  [desc] (newline): 'Recomendación de Fundéu:\r\nhttps://www.fundeu.es/recomendacion/e-learning/' -> 'Recomendación de Fundéu: https://www.fundeu.es/recomendacion/e-learning/'
+Line 143 (email address):
+  [desc] (edge_space): 'En textos largos siempre «dirección de correo electrónico», en cadenas cortas de interfaz (botones, etiquetas, menús, títulos breves) se acepta «dirección de correo». ' -> 'En textos largos siempre «dirección de correo electrónico», en cadenas cortas de interfaz (botones, etiquetas, menús, títulos breves) se acepta «dirección de correo».'
+Line 239 (lightbox):
+  [desc] (multi_space): 'El efecto emergente al  hacer clic en imágenes con fondo opaco' -> 'El efecto emergente al hacer clic en imágenes con fondo opaco'
+Line 252 (login):
+  [desc] (newline): 'Usar «Acceder» cuando sea\n1) una etiqueta de un botón, cuando se haga la acción de acceder al pulsarlo.\n2) se refiera en un texto a la acción de acceder.\n\nNo utilizar:\nIniciar Sesión (Incorrecto).\nEntrar (Incorrecto).\nIdentificarse (Incorrecto)' -> 'Usar «Acceder» cuando sea 1) una etiqueta de un botón, cuando se haga la acción de acceder al pulsarlo. 2) se refiera en un texto a la acción de acceder. No utilizar: Iniciar Sesión (Incorrecto). Entrar (Incorrecto). Identificarse (Incorrecto)'
+Line 281 (nickname):
+  [desc] (newline, multi_space): 'No utilizar: \nApodo (Incorrecto) \nNickname (Incorrecto)' -> 'No utilizar: Apodo (Incorrecto) Nickname (Incorrecto)'
+Line 283 (not allowed):
+  [desc] (nbsp): 'No usar «permiso» sino «permisos»\xa0debido a que no es un «permiso»\xa0que da alguien sino «permisos» asociados a las capacidades de un perfil de usuario. Según el contexto, puede traducirse por «no (está) permitido»' -> 'No usar «permiso» sino «permisos» debido a que no es un «permiso» que da alguien sino «permisos» asociados a las capacidades de un perfil de usuario. Según el contexto, puede traducirse por «no (está) permitido»'
+Line 297 (order):
+  [desc] (edge_space): 'Usar «ordenar» solo para referirse al orden de elementos. Si es en una tienda siempre se refiere a algo relacionado con pedidos ' -> 'Usar «ordenar» solo para referirse al orden de elementos. Si es en una tienda siempre se refiere a algo relacionado con pedidos'
+Line 336 (prompt):
+  [desc] (newline): "Cuando se refiere a una IA\nA falta de una recomendación de la RAE o Fundeu usar «instrucción», que es como la documentación de OpenAI lo traduce, y es explicativo de su uso, pues son 'instrucciones' a una IA" -> "Cuando se refiere a una IA A falta de una recomendación de la RAE o Fundeu usar «instrucción», que es como la documentación de OpenAI lo traduce, y es explicativo de su uso, pues son 'instrucciones' a una IA"
+Line 338 (proudly Powered by WordPress):
+  [desc] (edge_space): 'Traducción actual. ' -> 'Traducción actual.'
+Line 389 (settings):
+  [desc] (multi_space): 'no  utilizar «opciones>' -> 'no utilizar «opciones>'
+Line 450 (topic):
+  [desc] (edge_space): 'En el contexto de foros y otros, usar «debate». En otros ámbitos puede traducirse por «tema» ' -> 'En el contexto de foros y otros, usar «debate». En otros ámbitos puede traducirse por «tema»'
+Line 485 (website):
+  [desc] (newline): 'También son aceptables «web» y «sitio», según el contexto\nhttps://www.fundeu.es/consulta/sitio-web-2029/' -> 'También son aceptables «web» y «sitio», según el contexto https://www.fundeu.es/consulta/sitio-web-2029/'

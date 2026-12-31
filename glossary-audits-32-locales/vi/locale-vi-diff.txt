@@ -1,0 +1,21 @@
+GlotPress Glossary Mechanical Cleanup Diff — vi
+Total entries: 275 -> 267
+Mechanical fixes: 12 ({'edge_space': 4, 'exact_dupe': 8})
+============================================================
+
+Line 21 (archive):
+  [tr] (edge_space): 'lưu trữ ' -> 'lưu trữ'
+Line 27 (autosave):
+  [tr] (edge_space): 'tự động lưu ' -> 'tự động lưu'
+Line 256 (user name):
+  [tr] (edge_space): 'tên người dùng ' -> 'tên người dùng'
+Line 257 (username):
+  [tr] (edge_space): 'tên người dùng ' -> 'tên người dùng'
+Line 26 (author): REMOVED exact duplicate of line 25
+Line 29 (Avatar): REMOVED exact duplicate (kept line 30 with longer description)
+Line 54 (click): REMOVED exact duplicate of line 53
+Line 57 (Clicking): REMOVED exact duplicate of line 56
+Line 99 (file): REMOVED exact duplicate (kept line 100 with longer description)
+Line 130 (Invalid): REMOVED exact duplicate of line 129
+Line 151 (Meta): REMOVED exact duplicate (kept line 152 with longer description)
+Line 273 (Your): REMOVED exact duplicate of line 272

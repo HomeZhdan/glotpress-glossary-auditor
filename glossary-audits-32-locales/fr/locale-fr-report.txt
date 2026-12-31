@@ -1,0 +1,32 @@
+GlotPress Glossary Manual Review Report — fr
+Entries: 607 | Warnings for GTE review: 27
+============================================================
+
+## multi_tr (27)
+  - Line 12: administrator -> administrateur/administratrice
+  - Line 13: administrators -> administrateurs/administratrices
+  - Line 34: attendee -> participant/participante
+  - Line 36: author -> auteur/autrice
+  - Line 37: authors -> auteurs/autrices
+  - Line 86: Cheatin’ uh? -> Une fausse manipulation&nbsp;?
+  - Line 104: commiter -> commiteur/commiteuse
+  - Line 105: commiters -> commiteurs/commiteuses
+  - Line 113: contributor -> contributeur/contributrice
+  - Line 114: contributors -> contributeurs/contributrices
+  - Line 127: customer -> client/cliente
+  - Line 148: developer -> développeur/développeuse
+  - Line 149: developers -> développeurs/développeuses
+  - Line 160: donator -> donateur/donatrice
+  - Line 161: donor -> donateur/donatrice
+  - Line 169: editor -> éditeur/éditrice
+  - Line 170: editors -> éditeurs/éditrices
+  - Line 184: entered -> saisi/saisie
+  - Line 261: issuer -> émetteur/émettrice
+  - Line 486: Skip to -> Aller à/au
+  - Line 516: subscriber -> abonné/abonnée
+  - Line 517: subscribers -> abonnés/abonnées
+  - Line 549: toggle -> ouvrir/fermer
+  - Line 556: translator -> traducteur/traductrice
+  - Line 577: user -> utilisateur/utilisatrice
+  - Line 580: user friendly -> simple/simple d’utilisation
+  - Line 583: users -> utilisateurs/utilisatrices

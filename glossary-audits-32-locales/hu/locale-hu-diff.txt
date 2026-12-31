@@ -1,0 +1,15 @@
+GlotPress Glossary Mechanical Cleanup Diff — hu
+Total entries: 467 -> 467
+Mechanical fixes: 7 ({'newline': 5, 'edge_space': 2})
+============================================================
+
+Line 367 (set):
+  [desc] (newline, edge_space): '\r\n' -> ''
+Line 379 (slug):
+  [desc] (newline): 'vagy keresőbarát URL,\nvagy slug' -> 'vagy keresőbarát URL, vagy slug'
+Line 439 (upgrade):
+  [desc] (newline): 'Valamilyen bővítmény prémium, vagy pro csomagra váltás értelmezésben\nPl. Upgrade to PRO - Bővítés PRO verzióra' -> 'Valamilyen bővítmény prémium, vagy pro csomagra váltás értelmezésben Pl. Upgrade to PRO - Bővítés PRO verzióra'
+Line 440 (upgrade):
+  [desc] (newline): 'Nagyobb funkciófrissítés értelmezésében (7.1 > 7.2)\nPl. Upgrade WordPress - WordPress frissítése' -> 'Nagyobb funkciófrissítés értelmezésében (7.1 > 7.2) Pl. Upgrade WordPress - WordPress frissítése'
+Line 462 (whether):
+  [desc] (newline, edge_space): 'Általában jelölőnégyzet magyarázó szövege\nPl. Whether a template is custom. - Hogy egy sablon egyéni-e.\n' -> 'Általában jelölőnégyzet magyarázó szövege Pl. Whether a template is custom. - Hogy egy sablon egyéni-e.'

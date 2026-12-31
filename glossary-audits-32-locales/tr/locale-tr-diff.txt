@@ -1,0 +1,9 @@
+GlotPress Glossary Mechanical Cleanup Diff — tr
+Total entries: 522 -> 522
+Mechanical fixes: 2 ({'newline': 2})
+============================================================
+
+Line 22 (Appearance):
+  [desc] (newline): 'Genel bağlamda "Görünüm"\nWordPress bağlamında var olan temaların yönetildiği, özelleştirildiği ve yeni temaların kurulduğu yönetim menüsü.' -> 'Genel bağlamda "Görünüm" WordPress bağlamında var olan temaların yönetildiği, özelleştirildiği ve yeni temaların kurulduğu yönetim menüsü.'
+Line 172 (folder):
+  [desc] (newline): 'Klasör: Dosya sisteminde\nDosya klasörü: Dosyalamak bağlamında kullanıldığında' -> 'Klasör: Dosya sisteminde Dosya klasörü: Dosyalamak bağlamında kullanıldığında'

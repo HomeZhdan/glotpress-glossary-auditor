@@ -1,0 +1,7 @@
+GlotPress Glossary Mechanical Cleanup Diff — he
+Total entries: 94 -> 94
+Mechanical fixes: 1 ({'edge_space': 1})
+============================================================
+
+Line 47 (post):
+  [desc] (edge_space): ' לא רשומה או פרסום' -> 'לא רשומה או פרסום'

@@ -1,0 +1,9 @@
+GlotPress Glossary Manual Review Report — de-formal
+Entries: 512 | Warnings for GTE review: 2
+============================================================
+
+## multi_tr (1)
+  - Line 21: alert -> Warnmeldung/Warnhinweis, -hinweis, -meldung
+
+## multi_en (1)
+  - Line 152: Drag &amp; drop

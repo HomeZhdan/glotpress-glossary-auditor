@@ -1,0 +1,9 @@
+GlotPress Glossary Mechanical Cleanup Diff — nb
+Total entries: 202 -> 202
+Mechanical fixes: 2 ({'newline': 2})
+============================================================
+
+Line 81 (footer):
+  [desc] (newline): 'bunnområde kun i betydningen (bunn)widgetområde\nvær konsekvent innen samme tema' -> 'bunnområde kun i betydningen (bunn)widgetområde vær konsekvent innen samme tema'
+Line 82 (header):
+  [desc] (newline): 'toppområde kun i betydningen (topp)widgetområde\nvær konsekvent innen samme tema' -> 'toppområde kun i betydningen (topp)widgetområde vær konsekvent innen samme tema'
