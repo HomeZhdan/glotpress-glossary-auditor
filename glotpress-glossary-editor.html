@@ -773,13 +773,13 @@
     { id: 'exact_dupe', sev: 'err', label: 'Exact duplicate', desc: 'Duplicate (en + POS + translation) combination exists.' },
     { id: 'invalid_pos', sev: 'err', label: 'Invalid POS', desc: 'POS is empty or not a standard GlotPress part of speech.' },
     { id: 'invisible', sev: 'err', label: 'Invisible chars', desc: 'Contains zero-width spaces, BOM, soft hyphens, or control chars (preserves ZWNJ/ZWJ/LRM/RLM).' },
-    { id: 'newlines', sev: 'err', label: 'Line break', desc: 'Contains embedded newline (\\n or \\r) inside a field.' },
+    { id: 'newlines', sev: 'err', label: 'Line break', desc: 'Contains embedded newline (\\n or \\r) inside en, translation, or POS.' },
     { id: 'col_mismatch', sev: 'err', label: 'CSV columns', desc: 'Imported CSV row did not have exactly 4 columns.' },
     { id: 'nbsp', sev: 'warn', label: 'NBSP char', desc: 'Contains non-breaking space (U+00A0). Allowed in French and typographic contexts (digit groups, units, dashes, single-letter words) in translations/descriptions.' },
     { id: 'multi_en', sev: 'warn', label: 'Multi-term en', desc: 'Original term contains separator (, ; / |) — breaks GlotPress matching.' },
     { id: 'multi_tr', sev: 'warn', label: 'Multi-term trans', desc: 'Translation contains multiple variants (, ; / | ، 、). Consider splitting.' },
-    { id: 'edge_space', sev: 'warn', label: 'Edge spaces', desc: 'Leading or trailing whitespace in a field.' },
-    { id: 'multi_space', sev: 'warn', label: 'Double spaces', desc: 'Consecutive spaces or tab characters inside a field.' },
+    { id: 'edge_space', sev: 'warn', label: 'Edge spaces', desc: 'Leading or trailing whitespace in en, translation, or POS.' },
+    { id: 'multi_space', sev: 'warn', label: 'Double spaces', desc: 'Consecutive spaces or tab characters inside en, translation, or POS.' },
     { id: 'punct_mismatch', sev: 'warn', label: 'Punctuation', desc: 'Trailing punctuation mismatch between en and translation.' },
     { id: 'brackets', sev: 'warn', label: 'Unmatched brackets', desc: 'Unbalanced (), [], or "" in a field.' },
     { id: 'mixed_script', sev: 'warn', label: 'Mixed scripts', desc: 'Single word mixes characters from different writing systems (e.g. Latin+Cyrillic, Devanagari+Gujarati). Ignores CJK/Hangul/Thai combinations (including attached Latin).' },
@@ -1193,9 +1193,11 @@
         if (!val) continue;
         if (RE_INVISIBLE.test(val)) fInv.push(fn);
         if (hasUnexpectedNbsp(val, fn)) fNbsp.push(fn);
-        if (RE_NEWLINE.test(val)) fNl.push(fn);
-        if (val !== val.trim()) fEdge.push(fn);
-        if (/[ ]{2,}|\t/.test(val)) fMulti.push(fn);
+        if (fn !== 'desc') {
+          if (RE_NEWLINE.test(val)) fNl.push(fn);
+          if (val !== val.trim()) fEdge.push(fn);
+          if (/[ ]{2,}|\t/.test(val)) fMulti.push(fn);
+        }
         if (hasUnmatchedBrackets(val)) fBrk.push(fn);
         if (fn === 'en' || fn === 'tr') {
           const mix = getMixedScripts(val);
@@ -1368,17 +1370,19 @@
           s = s.replace(/\u00A0/g, '<span class="vis-space" title="Non-breaking space (U+00A0)">NBSP</span>');
         }
       }
-      // Line breaks
-      s = s.replace(/\r?\n/g, '<span class="vis-inv" title="Line break">↵</span>\n');
-      // Tabs
-      s = s.replace(/\t/g, '<span class="vis-space" title="Tab">⇥</span>');
-      // Leading / trailing spaces
-      if (isStart) s = s.replace(/^( +)/, m => `<span class="vis-space" title="Leading space">${'␣'.repeat(m.length)}</span>`);
-      if (isEnd) s = s.replace(/( +)$/, m => `<span class="vis-space" title="Trailing space">${'␣'.repeat(m.length)}</span>`);
-      // Consecutive spaces outside tags
-      s = s.replace(/(^|>)([^<]+)(?=<|$)/g, (_, pre, txt) =>
-        pre + txt.replace(/ {2,}/g, sp => `<span class="vis-space" title="Multiple spaces">${'␣'.repeat(sp.length)}</span>`)
-      );
+      if (col !== 'desc') {
+        // Line breaks
+        s = s.replace(/\r?\n/g, '<span class="vis-inv" title="Line break">↵</span>\n');
+        // Tabs
+        s = s.replace(/\t/g, '<span class="vis-space" title="Tab">⇥</span>');
+        // Leading / trailing spaces
+        if (isStart) s = s.replace(/^( +)/, m => `<span class="vis-space" title="Leading space">${'␣'.repeat(m.length)}</span>`);
+        if (isEnd) s = s.replace(/( +)$/, m => `<span class="vis-space" title="Trailing space">${'␣'.repeat(m.length)}</span>`);
+        // Consecutive spaces outside tags
+        s = s.replace(/(^|>)([^<]+)(?=<|$)/g, (_, pre, txt) =>
+          pre + txt.replace(/ {2,}/g, sp => `<span class="vis-space" title="Multiple spaces">${'␣'.repeat(sp.length)}</span>`)
+        );
+      }
       // Multi-term separators in en/tr (skip HTML entities like &quot; &amp;)
       const sepTest = isExpr ? RE_MULTI_SEP_EXPR : RE_MULTI_SEP;
       if ((col === 'en' || col === 'tr') && sepTest.test(seg)) {
@@ -1899,7 +1903,9 @@
       for (const f of ['en', 'tr', 'pos', 'desc']) {
         let v = cleanString(r[f], 'invisible');
         v = replaceUnexpectedNbsp(v, f);
-        v = cleanString(cleanString(cleanString(v, 'newlines'), 'spaces'), 'trim');
+        if (f !== 'desc') {
+          v = cleanString(cleanString(cleanString(v, 'newlines'), 'spaces'), 'trim');
+        }
         r[f] = v;
       }
       refreshAll();
@@ -1955,7 +1961,10 @@
             const np = r.pos.trim().toLowerCase();
             if (np !== r.pos) { r.pos = np; rowChanged = true; }
           } else {
-            for (const f of ['en', 'tr', 'pos', 'desc']) {
+            const targetFields = (op === 'newlines' || op === 'spaces' || op === 'trim')
+              ? ['en', 'tr', 'pos']
+              : ['en', 'tr', 'pos', 'desc'];
+            for (const f of targetFields) {
               const nv = op === 'nbsp_safe' ? replaceUnexpectedNbsp(r[f], f) : cleanString(r[f], op);
               if (nv !== r[f]) { r[f] = nv; rowChanged = true; }
             }
